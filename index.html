@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>一言入瓷，千年不泯 — 长沙窑诗瓷共生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#faf7f2;--card:rgba(255,255,255,.7);--card2:rgba(255,255,255,.45);
+  --clay:#8a6a3e;--clay-l:#2c1810;--clay-d:#5a4030;
+  --fire:#c85a20;--amber:#b8923a;--gold:#a07830;
+  --celadon:#5a8a72;--brown:#8a5a32;
+  --text:#2c1810;--text2:#5a4030;--text3:#9a8a78;
+  --radius:14px;--glow:0 8px 30px rgba(0,0,0,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh;font-size:16px;-webkit-font-smoothing:antialiased}
+
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none;flex-direction:column;min-height:100vh;overflow-x:hidden}
+.page.active{display:flex}
+.page.exiting{display:none}
+
+/* ═══ TOP BAR ═══ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;padding:14px 24px;background:linear-gradient(to bottom,rgba(250,247,242,.92) 50%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);gap:14px}
+.back-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;color:var(--clay);font-size:18px;flex-shrink:0}
+.back-btn:hover{background:rgba(212,184,150,.15);border-color:var(--clay)}
+.back-btn.hidden{opacity:0;pointer-events:none}
+.topbar-title{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1rem;color:var(--clay);letter-spacing:.15em;flex:1}
+.topbar-step{font-size:.7rem;color:var(--text3);letter-spacing:.2em}
+
+/* ═══ PROGRESS ═══ */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:101;background:rgba(212,184,150,.1)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--celadon),var(--amber),var(--gold));transition:width .6s ease;border-radius:0 2px 2px 0;box-shadow:0 0 12px rgba(240,168,48,.5)}
+
+/* ═══ PAGE 0: INTRO ═══ */
+.intro-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 2rem;text-align:center;gap:0}
+.intro-badge{font-size:.72rem;letter-spacing:.6em;color:var(--amber);opacity:.8;margin-bottom:2.5rem}
+.intro-title{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(3rem,8vw,5.5rem);line-height:1.1;color:var(--clay-l);margin-bottom:.4rem;text-shadow:0 0 60px rgba(232,98,42,.3)}
+.intro-title em{color:var(--fire);font-style:normal}
+.intro-sub{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--clay);opacity:.8;letter-spacing:.12em;margin-bottom:1rem}
+.intro-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:0 auto 2.2rem}
+.intro-desc{max-width:520px;font-family:'Noto Serif SC','STSong',serif;font-size:1rem;line-height:2;color:var(--clay);opacity:.75;margin-bottom:.8rem}
+.intro-features{display:flex;gap:1.5rem;margin-bottom:.6rem;flex-wrap:wrap;justify-content:center}
+.intro-feat{text-align:center;width:120px}
+.intro-feat-icon{font-size:2rem;margin-bottom:.6rem;display:block}
+.intro-feat-name{font-size:.82rem;color:var(--clay-l);font-weight:500;margin-bottom:.25rem}
+.intro-feat-desc{font-size:.7rem;color:var(--text3);line-height:1.5}
+.btn-main{display:inline-flex;align-items:center;gap:.8rem;font-size:.9rem;letter-spacing:.4em;color:#fff;background:linear-gradient(135deg,#b8923a,#d4aa4a);border:none;padding:1.1rem 3rem;cursor:pointer;border-radius:60px;font-weight:500;transition:all .3s;box-shadow:0 4px 30px rgba(240,168,48,.3)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(240,168,48,.5)}
+.heritage-counter{text-align:center;margin-bottom:2.5rem}
+.hc-num{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--amber);letter-spacing:.08em;margin-bottom:.4rem}
+.hc-label{font-size:.82rem;color:var(--text2);letter-spacing:.15em;line-height:1.8}
+.hc-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.hc-tag{font-size:.72rem;padding:5px 14px;border:1px solid rgba(212,184,150,.2);border-radius:20px;color:var(--clay);letter-spacing:.15em;background:rgba(212,184,150,.04)}
+.btn-main span{position:relative;z-index:1}
+
+/* ═══ PAGE 1: ABOUT ═══ */
+.about-body{flex:1;padding:70px 2rem 2rem;max-width:900px;margin:0 auto;width:100%}
+.about-hero{text-align:center;margin-bottom:3rem;padding:2rem 0}
+.about-hero h2{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--clay-l);margin-bottom:1rem}
+.about-hero p{font-size:1rem;color:var(--text2);line-height:2;max-width:600px;margin:0 auto}
+.history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:2.5rem}
+.hist-card{background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.06);backdrop-filter:blur(4px);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .3s}
+.hist-card:hover{border-color:rgba(212,184,150,.3);transform:translateY(-3px);box-shadow:var(--glow)}
+.hist-card canvas{display:block;width:100%;height:140px;background:var(--card2)}
+.hist-card-body{padding:16px 18px}
+.hist-era{font-size:.65rem;letter-spacing:.35em;color:var(--amber);opacity:.8;margin-bottom:6px}
+.hist-name{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.1rem;color:var(--clay-l);margin-bottom:6px}
+.hist-desc{font-size:.82rem;color:var(--text2);line-height:1.75}
+.hist-expand{font-size:.72rem;color:var(--fire);margin-top:8px;display:flex;align-items:center;gap:4px}
+
+/* History modal */
+.modal-bg{position:fixed;inset:0;background:rgba(10,7,4,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:2rem}
+.modal-bg.show{display:flex}
+.modal-box{background:var(--card);border:1px solid rgba(212,184,150,.18);border-radius:var(--radius);max-width:640px;width:100%;max-height:80vh;overflow-y:auto;padding:2.5rem}
+.modal-close{float:right;width:32px;height:32px;border-radius:50%;border:1px solid rgba(212,184,150,.25);background:transparent;color:var(--clay);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(212,184,150,.1)}
+.modal-era{font-size:.65rem;letter-spacing:.35em;color:var(--amber);margin-bottom:8px}
+.modal-title{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.5rem;color:var(--clay-l);margin-bottom:16px}
+.modal-text{font-size:.92rem;color:var(--text2);line-height:2.1}
+.modal-text p{margin-bottom:12px}
+.modal-source{font-size:.7rem;color:var(--text3);margin-top:16px;padding-top:12px;border-top:1px solid rgba(212,184,150,.1)}
+
+.btn-next{display:inline-flex;align-items:center;gap:.6rem;font-size:.88rem;letter-spacing:.3em;color:#fff;background:linear-gradient(135deg,#b8923a,#d4aa4a);border:none;padding:.9rem 2.2rem;cursor:pointer;border-radius:50px;font-weight:500;transition:all .3s;box-shadow:0 4px 20px rgba(240,168,48,.25)}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(240,168,48,.4)}
+
+/* ═══ PAGE 2: POEM RIVER ═══ */
+.poem-river-body{flex:1;padding:70px 2rem 2rem;display:flex;flex-direction:column;max-width:1000px;margin:0 auto;width:100%}
+.poem-river-title{text-align:center;margin-bottom:2rem}
+.poem-river-title h2{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--clay-l);margin-bottom:.6rem}
+.poem-river-title p{font-size:.88rem;color:var(--text2);letter-spacing:.15em}
+/* Flowing poem river - horizontal scrolling chips */
+.river-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem}
+.river-row{overflow:hidden;white-space:nowrap;padding:4px 0;mask:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.poem-chip{display:inline-block;font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:1.08rem;color:var(--text2);opacity:.65;padding:10px 18px;border:1px solid rgba(0,0,0,.06);border-radius:12px;margin-right:10px;cursor:pointer;transition:all .4s;white-space:nowrap;vertical-align:top;background:rgba(255,255,255,.55);backdrop-filter:blur(3px)}
+.poem-chip:hover{opacity:1;border-color:rgba(240,168,48,.45);color:var(--clay-l);background:rgba(240,168,48,.06);transform:scale(1.04);box-shadow:0 0 18px rgba(240,168,48,.12)}
+.poem-chip.lit{opacity:1;border-color:var(--amber);color:var(--clay-l);background:rgba(240,168,48,.1);box-shadow:0 0 24px rgba(240,168,48,.2)}
+/* 3D artifact carousel with real photos - LARGE */
+.artifact-carousel{height:320px;position:relative;margin:2.5rem 0;perspective:1000px;display:flex;align-items:center;justify-content:center}
+.carousel-ring{width:400px;height:280px;position:relative;transform-style:preserve-3d;animation:carouselSpin 28s linear infinite}
+.carousel-ring:hover{animation-play-state:paused}
+@keyframes carouselSpin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+.carousel-item{position:absolute;left:50%;top:50%;width:160px;height:220px;margin-left:-80px;margin-top:-110px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.06);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 6px;backface-visibility:hidden;box-shadow:0 8px 32px rgba(0,0,0,.5);overflow:hidden;transition:box-shadow .3s}
+.carousel-item img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.carousel-item span{font-size:.7rem;color:var(--clay);margin-top:6px;text-align:center;line-height:1.4;letter-spacing:.1em;font-weight:500}
+.river-footer{text-align:center}
+
+/* ═══ PAGE 3: 采言壁 ═══ */
+.caiyan-body{flex:1;padding:70px 2rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:700px;margin:0 auto;width:100%}
+.caiyan-label{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--clay-l);text-align:center;margin-bottom:.6rem;letter-spacing:.15em}
+.caiyan-sub{font-size:1rem;color:var(--text2);text-align:center;margin-bottom:2.5rem;letter-spacing:.1em}
+.caiyan-input-wrap{width:100%;background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06);backdrop-filter:blur(4px);border-radius:var(--radius);padding:2rem 2.2rem;margin-bottom:2rem}
+.caiyan-input{width:100%;background:transparent;border:none;border-bottom:2px solid rgba(0,0,0,.1);color:var(--clay-l);font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:1.8rem;padding:1rem 0;outline:none;letter-spacing:.06em;text-align:center;transition:border-color .3s}
+.caiyan-input::placeholder{color:var(--text3);font-family:'Ma Shan Zheng','KaiTi',cursive}
+.caiyan-input:focus{border-bottom-color:var(--amber)}
+.caiyan-count{font-size:.75rem;color:var(--text3);text-align:center;margin-top:.8rem}
+.caiyan-btn{margin-top:1rem}
+
+/* ═══ PAGE 4: EMOTION RESULT ═══ */
+.emo-body{flex:1;padding:70px 2rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:640px;margin:0 auto;width:100%}
+.emo-card{background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.06);backdrop-filter:blur(6px);border-radius:var(--radius);padding:2.5rem;width:100%;text-align:center;margin-bottom:2rem;box-shadow:var(--glow)}
+.emo-badge{display:inline-block;font-size:.82rem;letter-spacing:.3em;padding:.4rem 1.2rem;border-radius:30px;margin-bottom:1.5rem;font-weight:500}
+.emo-badge.miss{background:rgba(122,170,142,.18);color:var(--celadon)}
+.emo-badge.hope{background:rgba(240,168,48,.15);color:var(--amber)}
+.emo-badge.regret{background:rgba(212,184,150,.15);color:var(--clay)}
+.emo-badge.joy{background:rgba(232,98,42,.15);color:var(--fire)}
+.emo-your-word{font-size:.82rem;color:var(--text3);margin-bottom:1rem;letter-spacing:.15em}
+.emo-poem{font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:1.8rem;color:var(--clay-l);line-height:1.9;margin-bottom:1rem}
+.emo-source{font-size:.75rem;color:var(--text3);letter-spacing:.2em;margin-bottom:1rem}
+.emo-reason{font-size:.88rem;color:var(--text2);line-height:1.8;font-style:italic}
+.craftsman-reply{margin-top:1.5rem;padding:1.2rem 1.5rem;background:rgba(184,146,58,.04);border:1px solid rgba(184,146,58,.1);border-radius:var(--radius);display:none}
+.craftsman-reply.show{display:block;animation:fadeIn .8s both}
+.cr-header{display:flex;align-items:center;gap:8px;margin-bottom:.8rem}
+.cr-avatar{width:32px;height:32px;border-radius:50%;background:rgba(139,94,60,.25);display:flex;align-items:center;justify-content:center;font-size:16px}
+.cr-name{font-size:.75rem;color:var(--amber);letter-spacing:.2em}
+.cr-text{font-family:'Noto Serif SC','STSong',serif;font-size:.92rem;color:var(--clay-l);line-height:2.1}
+
+/* ═══ PAGE 5: 入瓷 ═══ */
+.ruci-body{flex:1;padding:70px 1.5rem 2rem;display:grid;grid-template-columns:340px 1fr;gap:2.5rem;max-width:1050px;margin:0 auto;width:100%;align-items:start}
+.vessel-panel{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.vessel-panel .sec-hd{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.1rem;color:var(--clay-l);letter-spacing:.12em;align-self:flex-start}
+#vc{border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);background:rgba(255,255,255,.35)}
+.tabs{display:flex;gap:0;border:1px solid rgba(0,0,0,.08);border-radius:8px;overflow:hidden;width:100%}
+.tab{flex:1;font-size:.72rem;letter-spacing:.15em;padding:.55rem .2rem;text-align:center;cursor:pointer;color:var(--text3);transition:all .25s;border:none;background:transparent}
+.tab.active{color:var(--clay-l);background:rgba(184,146,58,.08)}
+.tpanel{display:none;flex-direction:column;gap:.8rem;width:100%}
+.tpanel.active{display:flex}
+.ctrl-row{display:flex;align-items:center;gap:.7rem}
+.ctrl-lbl{font-size:.7rem;color:var(--text3);width:2.6rem;flex-shrink:0}
+.ctrl-sl{flex:1;-webkit-appearance:none;appearance:none;height:2px;background:rgba(212,184,150,.18);outline:none;cursor:pointer;border-radius:1px}
+.ctrl-sl::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--clay);cursor:pointer;border:2px solid var(--bg)}
+.ctrl-val{font-size:.68rem;color:var(--text3);width:1.6rem;text-align:right}
+.opt-row{display:flex;gap:6px;flex-wrap:wrap}
+.opt-btn{flex:1;font-size:.68rem;padding:.5rem .2rem;text-align:center;cursor:pointer;border:1px solid rgba(0,0,0,.08);color:var(--text3);transition:all .22s;background:transparent;border-radius:8px;min-width:48px}
+.opt-btn.active{color:var(--text);border-color:var(--amber);background:rgba(184,146,58,.06)}
+.sw-row{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.sw.active{border-color:var(--clay-l);transform:scale(1.15);box-shadow:0 0 8px rgba(212,184,150,.3)}
+.calli-panel{display:flex;flex-direction:column;gap:1.5rem}
+.calli-preview{min-height:280px;background:rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;overflow:hidden}
+.calli-under{position:absolute;bottom:16px;left:16px;right:16px;font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:1rem;color:var(--celadon);opacity:.22;letter-spacing:.12em;text-align:center;line-height:2}
+.calli-top{position:relative;font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:2rem;color:#a0522d;text-align:center;line-height:2;text-shadow:1px 1px 0 rgba(200,168,130,.3);z-index:1;letter-spacing:.15em}
+.calli-info{font-family:'Noto Serif SC','STSong',serif;font-size:.88rem;color:var(--text2);line-height:1.9;padding:16px 18px;background:rgba(106,154,130,.06);border-radius:var(--radius);border-left:3px solid var(--celadon);display:none}
+.calli-info.show{display:block}
+.btn-action{display:inline-flex;align-items:center;gap:.6rem;background:rgba(184,146,58,.06);border:1px solid rgba(184,146,58,.2);color:var(--clay-l);font-size:.82rem;letter-spacing:.25em;padding:.85rem 1.8rem;cursor:pointer;transition:all .25s;border-radius:10px}
+.btn-action:hover{background:rgba(139,94,60,.3);border-color:var(--clay)}
+.btn-action:disabled{opacity:.35;cursor:not-allowed}
+.dot-pulse{width:6px;height:6px;border-radius:50%;background:var(--fire);animation:pulse 2s infinite}
+
+/* ═══ PAGE 6: KILN ═══ */
+.kiln-body{flex:1;padding:70px 2rem 2rem;display:flex;flex-direction:column;align-items:center;max-width:860px;margin:0 auto;width:100%}
+.kiln-body h2{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--clay-l);text-align:center;margin-bottom:1.5rem}
+#kc{border:1px solid rgba(212,184,150,.06);border-radius:var(--radius)}
+.kiln-status{font-family:'Noto Serif SC','STSong',serif;font-size:1.1rem;color:#f0dcc0;letter-spacing:.22em;text-align:center;min-height:2.2rem;margin:1.2rem 0;text-shadow:0 0 12px rgba(240,168,48,.4);line-height:2}
+.kiln-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:1rem}
+.btn-fire{font-size:.88rem;letter-spacing:.35em;color:var(--bg);background:linear-gradient(135deg,var(--fire),var(--amber));border:none;padding:1rem 2.8rem;cursor:pointer;border-radius:50px;font-weight:500;transition:all .3s;box-shadow:0 4px 20px rgba(232,98,42,.3)}
+.btn-fire:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,98,42,.45)}
+.btn-fire:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-interact{font-size:.78rem;letter-spacing:.2em;color:var(--clay-l);background:var(--card);border:1px solid rgba(212,184,150,.25);padding:.8rem 1.5rem;cursor:pointer;border-radius:10px;transition:all .25s;display:none}
+.btn-interact.show{display:inline-flex;align-items:center;gap:6px}
+.btn-interact:hover{background:var(--card2);border-color:var(--clay)}
+.btn-interact:active{transform:scale(.96)}
+
+/* ═══ PAGE 7: ARTIFACT ═══ */
+.art-body{flex:1;padding:70px 2rem 2rem;display:flex;flex-direction:column;align-items:center;max-width:700px;margin:0 auto;width:100%}
+.yaobian-card{width:100%;background:rgba(184,146,58,.04);border:1px solid rgba(184,146,58,.1);border-radius:var(--radius);padding:16px 20px;margin-bottom:1.5rem;display:none}
+.yaobian-card.show{display:block;animation:fadeIn .8s both}
+.yb-title{font-size:.72rem;letter-spacing:.3em;color:var(--amber);margin-bottom:8px}
+.yb-name{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.1rem;color:var(--clay-l);margin-bottom:6px}
+.yb-desc{font-family:'Noto Serif SC','STSong',serif;font-size:.85rem;color:var(--text2);line-height:1.9}
+.art-body h2{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.5rem;color:var(--clay-l);text-align:center;margin-bottom:2rem;letter-spacing:.15em}
+.art-canvas-wrap{margin-bottom:2rem}
+#artCanvas{border-radius:var(--radius);border:1px solid rgba(212,184,150,.15);width:480px;max-width:90vw;height:auto}
+.art-details{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.art-item{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);padding:14px 16px}
+.art-label{font-size:.65rem;letter-spacing:.28em;color:var(--text3);margin-bottom:4px}
+.art-val{font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:1rem;color:var(--clay-l);line-height:1.6}
+.art-insight{width:100%;background:rgba(106,154,130,.04);border:1px solid rgba(106,154,130,.12);border-radius:var(--radius);padding:18px 20px;margin-bottom:1.5rem}
+.art-insight-title{font-size:.65rem;letter-spacing:.3em;color:var(--celadon);margin-bottom:8px}
+.art-insight-text{font-family:'Noto Serif SC','STSong',serif;font-size:.88rem;color:var(--text2);line-height:2}
+.art-insight-modern{margin-top:8px;padding-top:8px;border-top:1px solid rgba(122,170,142,.15);font-size:.82rem;color:var(--text3);line-height:1.9;font-style:italic}
+.art-cert{text-align:center;padding:16px;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);background:rgba(255,255,255,.5);width:100%;margin-bottom:1.5rem}
+.art-cert-title{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1rem;color:var(--gold);letter-spacing:.3em;margin-bottom:4px}
+.art-cert-sub{font-family:'Ma Shan Zheng','KaiTi',cursive;font-size:.8rem;color:var(--text3);margin:6px 0}
+.art-cert-id{font-size:.62rem;color:var(--text3);font-family:monospace}
+.btn-save{font-size:.88rem;letter-spacing:.3em;color:#fff;background:linear-gradient(135deg,#b8923a,#d4aa4a);border:none;padding:1rem 2.5rem;cursor:pointer;border-radius:50px;font-weight:500;transition:all .3s;box-shadow:0 4px 20px rgba(240,168,48,.25)}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(240,168,48,.4)}
+.btn-kintsugi{font-size:.82rem;letter-spacing:.25em;color:#a07830;background:transparent;border:1px solid rgba(160,120,48,.2);padding:.9rem 2rem;cursor:pointer;border-radius:50px;transition:all .3s;margin-left:12px}
+.btn-kintsugi:hover{background:rgba(201,162,39,.08);border-color:var(--gold)}
+/* 360 viewer */
+.viewer-overlay{position:fixed;inset:0;z-index:260;background:rgba(8,5,2,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+.viewer-overlay.show{display:flex}
+.v360-title{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.2rem;color:var(--clay);letter-spacing:.2em;margin-bottom:.4rem}
+.v360-hint{font-size:.75rem;color:var(--text3);margin-bottom:1rem;text-align:center;letter-spacing:.1em}
+#v360Canvas{border:1px solid rgba(212,184,150,.1);border-radius:var(--radius);cursor:grab;touch-action:none}
+#v360Canvas:active{cursor:grabbing}
+.v360-controls{display:flex;gap:10px;margin-top:1rem;align-items:center}
+.v360-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(212,184,150,.25);background:rgba(212,184,150,.06);color:var(--clay);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.v360-btn:hover{background:rgba(212,184,150,.15)}
+.v360-label{font-size:.7rem;color:var(--text3);letter-spacing:.15em;margin:0 .8rem}
+.v360-close{margin-top:1.2rem;font-size:.78rem;color:var(--text3);background:transparent;border:1px solid rgba(212,184,150,.2);padding:.6rem 1.5rem;cursor:pointer;border-radius:50px;letter-spacing:.2em;transition:all .25s}
+.v360-close:hover{background:rgba(212,184,150,.08);color:var(--clay)}
+.v360-detail{font-family:'Noto Serif SC','STSong',serif;font-size:.8rem;color:var(--text2);text-align:center;margin-top:.8rem;min-height:1.5rem;letter-spacing:.1em;opacity:.7}
+.kintsugi-overlay{position:fixed;inset:0;z-index:250;background:rgba(10,7,4,.96);display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:2rem}
+.kintsugi-overlay.show{display:flex}
+.kin-title{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.5rem;color:var(--gold);letter-spacing:.15em;margin:3rem 0 .6rem}
+.kin-sub{font-size:.85rem;color:var(--text2);margin-bottom:1.5rem;text-align:center;line-height:1.8;max-width:400px}
+#kinCanvas{border:1px solid rgba(201,162,39,.2);border-radius:var(--radius);cursor:crosshair;touch-action:none}
+.kin-msg{font-family:'Noto Serif SC','STSong',serif;font-size:.92rem;color:var(--gold);text-align:center;min-height:2rem;margin:1rem 0;opacity:.8;max-width:400px;line-height:1.8}
+.kin-btns{display:flex;gap:12px;margin-top:1rem;flex-wrap:wrap;justify-content:center}
+.kin-done{font-size:.82rem;letter-spacing:.25em;color:var(--bg);background:linear-gradient(135deg,var(--gold),var(--amber));border:none;padding:.85rem 2rem;cursor:pointer;border-radius:50px;transition:all .3s}
+.kin-done:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(201,162,39,.35)}
+.kin-reset{font-size:.78rem;color:var(--text3);background:transparent;border:1px solid rgba(212,184,150,.2);padding:.7rem 1.5rem;cursor:pointer;border-radius:50px}
+
+/* ═══ LOADING ═══ */
+.lov{position:fixed;inset:0;background:rgba(250,247,242,.88);backdrop-filter:blur(8px);z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem}
+.lov.show{display:flex}
+.lov-bar{width:2px;height:48px;background:linear-gradient(to bottom,transparent,var(--clay));animation:brushA .9s ease-in-out infinite alternate;transform-origin:top}
+.lov-txt{font-family:'Noto Serif SC','STSong',serif;font-size:.9rem;color:var(--clay);letter-spacing:.3em;animation:pulse 1.5s infinite}
+
+/* ═══ AUDIO BUTTON ═══ */
+.aud-btn{position:fixed;bottom:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.5);border:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:100;transition:all .25s;color:var(--clay);font-size:16px}
+.aud-btn:hover{background:rgba(212,184,150,.18)}
+
+/* ═══ RESPONSIVE ═══ */
+/* ── Floating animations for healing effect ── */
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}10%{opacity:.15}90%{opacity:.08}100%{transform:translateY(-200px);opacity:0}}
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%,100%{opacity:.3}50%{opacity:.6}}
+@keyframes softGlow{0%,100%{box-shadow:0 0 15px rgba(200,160,80,.08)}50%{box-shadow:0 0 30px rgba(200,160,80,.15)}}
+
+/* floating poem particles on light pages */
+.float-poem{position:fixed;font-family:'Ma Shan Zheng',cursive;color:rgba(180,150,110,.08);pointer-events:none;z-index:0;animation:floatUp 15s linear infinite;writing-mode:vertical-rl;letter-spacing:.2em;font-size:.8rem}
+
+/* gentle float on cards */
+.hist-card{animation:gentleFloat 6s ease-in-out infinite}
+.hist-card:nth-child(2){animation-delay:1.5s}
+.hist-card:nth-child(3){animation-delay:3s}
+.hist-card:nth-child(4){animation-delay:4.5s}
+
+/* shimmer on carousel items */
+.carousel-item{animation:softGlow 4s ease-in-out infinite}
+.carousel-item:nth-child(2){animation-delay:0.7s}
+.carousel-item:nth-child(3){animation-delay:1.4s}
+.carousel-item:nth-child(4){animation-delay:2.1s}
+
+/* soft glow on poem chips */
+.poem-chip:hover{animation:none}
+
+/* heritage counter glow */
+.heritage-counter{animation:softGlow 5s ease-in-out infinite}
+
+@media(max-width:768px){
+  .ruci-body{grid-template-columns:1fr}
+  .art-details{grid-template-columns:1fr}
+  .intro-features{gap:1rem}
+  body{font-size:15px}
+}
+
+/* ═══ KEYFRAMES ═══ */
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes brushA{from{transform:scaleY(.3);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+
+<!-- theme override removed, using root vars -->
+
+<style>
+/* ═══ LUMINOUS ART THERAPY THEME ═══ */
+#p0,#p1,#p3,#p4,#p5,#p7{background:#faf7f2 !important;color:#2a1808 !important}
+#p6{background:radial-gradient(ellipse at 50% 110%,#1a0800,#050200) !important;color:#e8d5b8 !important}
+body{background:#faf7f2 !important}
+.topbar{background:rgba(250,247,242,.88) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(184,146,58,.08) !important}
+.topbar-title{color:#b8923a !important}.topbar-step{color:#a08868 !important}
+.back-btn{border-color:rgba(184,146,58,.2) !important;background:rgba(184,146,58,.04) !important;color:#b8923a !important}
+.progress{background:rgba(184,146,58,.08) !important;height:2px !important}
+.progress-fill{background:linear-gradient(90deg,#b8862e,#d4a84a) !important;box-shadow:none !important}
+.intro-badge{color:#b8923a !important}.intro-title{color:#1a0e04 !important;text-shadow:none !important}
+.intro-title em{color:#b86a42 !important}.intro-sub{color:#6b4c32 !important;opacity:1 !important}
+.intro-line{background:linear-gradient(90deg,transparent,#b8923a,transparent) !important}
+.intro-desc{color:#5a4430 !important;opacity:1 !important;margin-bottom:.8rem !important}
+.intro-feat-name{color:#2a1808 !important}.intro-feat-desc{color:#8a7a66 !important}
+.btn-main,.btn-next{background:linear-gradient(135deg,#b8862e,#d4a84a) !important;color:#fff !important;box-shadow:0 2px 16px rgba(184,134,46,.2) !important}
+.btn-main:hover,.btn-next:hover{box-shadow:0 4px 24px rgba(184,134,46,.35) !important}
+.heritage-counter{background:rgba(184,146,58,.04) !important;border:1px solid rgba(184,146,58,.1);animation:none !important;margin-bottom:.8rem !important;padding:1rem !important}
+.hc-num{color:#b86a42 !important}.hc-label{color:#5a4430 !important}
+.hc-tag{border-color:rgba(184,146,58,.15) !important;color:#8a6a3e !important;background:rgba(184,146,58,.04) !important}
+.hist-card{background:#fff !important;border:1px solid rgba(184,146,58,.08) !important;box-shadow:0 2px 12px rgba(0,0,0,.04) !important;animation:none !important}
+.hist-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.08) !important;border-color:rgba(184,146,58,.2) !important}
+.hist-card canvas{background:#f5f0ea !important}
+.hist-era{color:#b8923a !important}.hist-name{color:#1a0e04 !important}.hist-desc{color:#5a4430 !important}.hist-expand{color:#b86a42 !important}
+.modal-bg{background:rgba(250,247,242,.94) !important;backdrop-filter:blur(8px)}
+.modal-box{background:#fff !important;border:1px solid rgba(184,146,58,.1) !important;box-shadow:0 8px 40px rgba(0,0,0,.08) !important}
+.modal-era{color:#b8923a !important}.modal-title{color:#1a0e04 !important}.modal-text{color:#3a2a18 !important}
+.modal-source{color:#8a7a66 !important;border-top-color:rgba(184,146,58,.1) !important}
+.modal-close{border-color:rgba(184,146,58,.15) !important;color:#b8923a !important;background:#fff !important}
+.poem-chip{background:#fff !important;border-color:rgba(184,146,58,.1) !important;color:#5a4430 !important;opacity:.7 !important}
+.poem-chip:hover{opacity:1 !important;border-color:rgba(184,146,58,.35) !important;color:#2a1808 !important;box-shadow:0 2px 12px rgba(184,146,58,.1) !important}
+.poem-chip.lit{opacity:1 !important;border-color:#b8923a !important;background:rgba(184,146,58,.05) !important;color:#1a0e04 !important}
+.carousel-item{background:#fff !important;border-color:rgba(184,146,58,.1) !important;box-shadow:0 4px 20px rgba(0,0,0,.06) !important;animation:none !important}
+.carousel-item span{color:#5a4430 !important}
+#poemOv{background:rgba(250,247,242,.96) !important;backdrop-filter:blur(8px)}
+.caiyan-label{color:#1a0e04 !important}.caiyan-sub{color:#5a4430 !important}
+.caiyan-input-wrap{background:#fff !important;border-color:rgba(184,146,58,.12) !important;box-shadow:0 2px 12px rgba(0,0,0,.03) !important}
+.caiyan-input{color:#1a0e04 !important;border-bottom-color:rgba(184,146,58,.2) !important}
+.caiyan-input:focus{border-bottom-color:#b8923a !important}
+.caiyan-input::placeholder{color:#c0b0a0 !important}.caiyan-count{color:#a09080 !important}
+.emo-card{background:#fff !important;border-color:rgba(184,146,58,.1) !important;box-shadow:0 4px 20px rgba(0,0,0,.04) !important}
+.emo-your-word{color:#8a7a66 !important}.emo-poem{color:#1a0e04 !important}.emo-source{color:#a09080 !important}.emo-reason{color:#5a4430 !important}
+.craftsman-reply{background:rgba(184,146,58,.04) !important;border-color:rgba(184,146,58,.12) !important}
+.cr-name{color:#b8923a !important}.cr-text{color:#3a2a18 !important}
+#vc{background:#fff !important;border-color:rgba(184,146,58,.08) !important}
+.tabs{border-color:rgba(184,146,58,.12) !important;background:#fff}
+.tab{color:#a09080 !important;background:transparent !important}.tab.active{color:#b8923a !important;background:rgba(184,146,58,.06) !important}
+.ctrl-lbl,.ctrl-val{color:#5a4430 !important}.ctrl-sl{background:rgba(184,146,58,.12) !important}
+.ctrl-sl::-webkit-slider-thumb{background:#b8923a !important;border-color:#faf7f2 !important}
+.opt-btn{border-color:rgba(184,146,58,.12) !important;color:#8a7a66 !important}
+.opt-btn.active{border-color:#b8923a !important;color:#b8923a !important;background:rgba(184,146,58,.05) !important}
+.calli-preview{background:#fff !important;border-color:rgba(184,146,58,.08) !important}
+.calli-under{color:#6a9a82 !important;opacity:.18 !important}.calli-top{color:#8b5030 !important}
+.btn-action{background:rgba(184,146,58,.06) !important;border-color:rgba(184,146,58,.2) !important;color:#5a4430 !important}
+.calli-info{background:rgba(106,154,130,.05) !important;border-left-color:#6a9a82 !important;color:#3a2a18 !important}
+.dot-pulse{background:#b86a42 !important}.sec-hd{color:#2a1808 !important}
+.art-details .art-item{background:#fff !important;border-color:rgba(184,146,58,.08) !important}
+.art-label{color:#a09080 !important}.art-val{color:#1a0e04 !important}
+.art-insight{background:rgba(106,154,130,.04) !important;border-color:rgba(106,154,130,.12) !important}
+.art-insight-title{color:#6a9a82 !important}.art-insight-text{color:#3a2a18 !important}
+.art-insight-modern{color:#5a4430 !important;border-top-color:rgba(106,154,130,.1) !important}
+.yaobian-card{background:rgba(184,146,58,.04) !important;border-color:rgba(184,146,58,.1) !important}
+.yb-title{color:#b8923a !important}.yb-name{color:#1a0e04 !important}.yb-desc{color:#5a4430 !important}
+.art-cert{background:#fff !important;border-color:rgba(184,146,58,.1) !important}
+.art-cert-title{color:#b8923a !important}.art-cert-sub{color:#5a4430 !important}.art-cert-id{color:#a09080 !important}
+.btn-save{background:linear-gradient(135deg,#b8862e,#d4a84a) !important;color:#fff !important}
+.btn-kintsugi{color:#b8923a !important;border-color:rgba(184,146,58,.25) !important}
+.viewer-overlay{background:rgba(20,15,8,.97) !important}
+.kintsugi-overlay{background:rgba(15,10,5,.97) !important}
+.lov{background:rgba(250,247,242,.94) !important;backdrop-filter:blur(8px)}
+.lov-bar{background:linear-gradient(to bottom,transparent,#b8923a) !important}
+.lov-txt{color:#b8923a !important}
+.aud-btn{background:rgba(184,146,58,.04) !important;border-color:rgba(184,146,58,.15) !important;color:#b8923a !important}
+.float-poem{color:rgba(184,146,58,.06) !important}
+.about-hero h2{color:#1a0e04 !important}.about-hero p{color:#5a4430 !important}
+.poem-river-title h2{color:#1a0e04 !important}.poem-river-title p{color:#5a4430 !important}
+
+
+/* ── IMMERSIVE INTRO ── */
+
+/* scene: clean */
+.intro-greeting{font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:clamp(1.1rem,2.5vw,1.4rem);color:#b86a42;letter-spacing:.25em;margin-bottom:2rem;opacity:0;animation:fadeSlideUp 1.2s .2s both;padding:.8rem 2rem;border:1px solid rgba(184,146,58,.15);border-radius:40px;background:rgba(184,146,58,.04)}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.intro-title{opacity:0;animation:fadeSlideUp 1s .6s both}
+.intro-sub{opacity:0;animation:fadeSlideUp 1s .9s both}
+.intro-line{opacity:0;animation:fadeSlideUp 1s 1.1s both}
+.intro-desc{opacity:0;animation:fadeSlideUp 1s 1.3s both}
+.intro-features{opacity:0;animation:fadeSlideUp 1s 1.6s both;margin-bottom:.6rem !important}
+.heritage-counter{opacity:0;animation:fadeSlideUp 1s 1.9s both}
+
+/* Breathing circle */
+.breath-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:.8rem;opacity:0;animation:fadeSlideUp 1s 2.2s both}
+.breath-circle{width:100px;height:100px;border-radius:50%;border:2px solid rgba(184,146,58,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .4s;position:relative;background:rgba(184,146,58,.03)}
+.breath-circle:hover{border-color:rgba(184,146,58,.5);background:rgba(184,146,58,.06)}
+.breath-circle::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(184,146,58,.1);animation:breathPulse 4s ease-in-out infinite}
+.breath-circle::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(184,146,58,.05);animation:breathPulse 4s ease-in-out infinite .5s}
+@keyframes breathPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+.breath-text{font-size:.72rem;color:#a09080;letter-spacing:.15em;margin-top:.8rem}
+.breath-inner{font-family:'ZCOOL XiaoWei',serif;font-size:1rem;color:#b8923a;letter-spacing:.2em}
+
+/* Mood orbs for intro */
+.mood-section{display:flex;flex-direction:column;align-items:center;margin-bottom:2rem;opacity:0;animation:fadeSlideUp 1s 2s both}
+.mood-label{font-size:.8rem;color:#8a7a66;letter-spacing:.2em;margin-bottom:1rem}
+.mood-orbs{display:flex;gap:18px;padding-bottom:6px}
+.mood-orb{width:48px;height:48px;border-radius:50%;cursor:pointer;transition:all .35s;border:2px solid transparent;position:relative}
+.mood-orb:hover{transform:scale(1.15)}
+.mood-orb.selected{transform:scale(1.2);border-color:#fff;box-shadow:0 0 20px rgba(0,0,0,.15)}
+.mood-orb::after{content:attr(data-label);position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:.62rem;color:#8a6a3e;white-space:nowrap;opacity:0;transition:all .3s;letter-spacing:.08em;pointer-events:none}
+.mood-orb:hover::after,.mood-orb.selected::after{opacity:1;bottom:-26px}
+
+/* Gold particle canvas */
+#introParticles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.intro-center{position:relative;z-index:1}
+
+/* Decorative corner marks */
+.corner-mark{position:absolute;width:40px;height:40px;border-color:rgba(184,146,58,.15);border-style:solid;pointer-events:none}
+.cm-tl{top:24px;left:24px;border-width:1px 0 0 1px}
+.cm-tr{top:24px;right:24px;border-width:1px 1px 0 0}
+.cm-bl{bottom:24px;left:24px;border-width:0 0 1px 1px}
+.cm-br{bottom:24px;right:24px;border-width:0 1px 1px 0}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress"><div class="progress-fill" id="pf" style="width:0%"></div></div>
+
+<!-- TOP BAR -->
+<div class="topbar" id="topbar">
+  <div class="back-btn hidden" id="backBtn" onclick="goBack()">&#8592;</div>
+  <div class="topbar-title">长沙窑 · 诗瓷共生</div>
+  <div class="topbar-step" id="topStep"></div>
+</div>
+
+<!-- AUDIO TOGGLE -->
+<div class="aud-btn" id="audBtn" onclick="toggleMute()">&#9835;</div>
+
+<!-- LOADING -->
+<div class="lov" id="lov">
+  <div class="lov-bar"></div>
+  <div class="lov-txt" id="lovTxt">处理中</div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div class="modal-bg" id="histModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-era" id="mEra"></div>
+    <div class="modal-title" id="mTitle"></div>
+    <div class="modal-text" id="mText"></div>
+    <div class="modal-source" id="mSrc"></div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 0: INTRO ══════════ -->
+<div class="page active" id="p0">
+  <div class="intro-center">
+    <canvas id="introParticles" width="800" height="600"></canvas>
+    <div class="corner-mark cm-tl"></div><div class="corner-mark cm-tr"></div>
+    <div class="corner-mark cm-bl"></div><div class="corner-mark cm-br"></div>
+    <div class="intro-greeting" id="timeGreet">此刻，宜静心</div>
+    <div class="intro-badge">唐 · 长沙窑 · 黑石号 · 公元九世纪</div>
+    <h1 class="intro-title">一言入<em>瓷</em></h1>
+    <h2 class="intro-sub">千年不泯</h2>
+    <div class="intro-line"></div>
+    <p class="intro-desc">一千两百年前，无名窑工将心声写在胚胎之上<br>烧进釉里，随船沉入海底<br>千年后被捧在手心。<br><b>今天，你也可以将此刻的心声烧入瓷器。</b></p>
+    <div class="intro-features">
+      <div class="intro-feat">
+        <span class="intro-feat-icon" style="font-size:1.8rem;opacity:.7">&#128220;</span>
+        <div class="intro-feat-name">聆听古诗</div>
+        <div class="intro-feat-desc">120余首唐代窑工真诗</div>
+      </div>
+      <div class="intro-feat">
+        <span class="intro-feat-icon" style="font-size:1.8rem;opacity:.7">&#127994;</span>
+        <div class="intro-feat-name">亲手造瓷</div>
+        <div class="intro-feat-desc">器型 · 釉色 · 花纹</div>
+      </div>
+      <div class="intro-feat">
+        <span class="intro-feat-icon" style="font-size:1.8rem;opacity:.7">&#128293;</span>
+        <div class="intro-feat-name">窑火烧制</div>
+        <div class="intro-feat-desc">添柴 · 扇风 · 看火候</div>
+      </div>
+      <div class="intro-feat">
+        <span class="intro-feat-icon" style="font-size:1.8rem;opacity:.7">&#x2728;</span></span>
+        <div class="intro-feat-name">永存藏品</div>
+        <div class="intro-feat-desc">保存你的诗瓷图片</div>
+      </div>
+    </div>
+    <div class="heritage-counter">
+      <div class="hc-num" id="hcNum">438,267</div>
+      <div class="hc-label">已有这么多位访客<br>在这里留下了心声，成为诗瓷守护者</div>
+      <div class="hc-tags">
+        <span class="hc-tag">釉下彩绘首创</span>
+        <span class="hc-tag">瓷上诗文先河</span>
+        <span class="hc-tag">海上丝路见证</span>
+        <span class="hc-tag">黑石号国宝</span>
+        <span class="hc-tag">唐代三大名窑</span>
+      </div>
+    </div>
+    <div class="mood-section">
+      <div class="mood-label">此刻的你，感觉如何？</div>
+      <div id="moodHint" style="font-size:.68rem;color:#b0a090;letter-spacing:.1em;margin-bottom:1.2rem">轻触一个颜色</div>
+      <div class="mood-orbs">
+        <div class="mood-orb" style="background:linear-gradient(135deg,#7aaa8e,#5a8a6e)" data-label="平静" data-mood="calm" onclick="pickMood(this)"></div>
+        <div class="mood-orb" style="background:linear-gradient(135deg,#d4a84a,#c89030)" data-label="期待" data-mood="hope" onclick="pickMood(this)"></div>
+        <div class="mood-orb" style="background:linear-gradient(135deg,#8a7aaa,#6a5a8a)" data-label="思绪" data-mood="think" onclick="pickMood(this)"></div>
+        <div class="mood-orb" style="background:linear-gradient(135deg,#c87a5a,#a85a3a)" data-label="疲惫" data-mood="tired" onclick="pickMood(this)"></div>
+        <div class="mood-orb" style="background:linear-gradient(135deg,#e8a0a0,#c87878)" data-label="想念" data-mood="miss" onclick="pickMood(this)"></div>
+      </div>
+      
+    </div>
+    <div class="breath-wrap">
+      <div class="breath-circle" onclick="goPage(1)" id="breathBtn">
+        <span class="breath-inner">开始</span>
+      </div>
+      <div class="breath-text">轻触，开启千年之旅</div>
+    </div>
+    <button class="btn-main" onclick="goPage(1)" style="display:none"><span>开始探索</span> <span>&#8594;</span></button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 1: ABOUT CHANGSHA KILN ══════════ -->
+<div class="page" id="p1">
+  <div class="about-body">
+    <div class="about-hero">
+      <h2>长沙窑 · 千年窑火的故事</h2>
+      <p>唐代三大名窑之一，以"诗瓷"闻名于世——开创了在瓷器上书写诗文的先河。点击卡片了解更多。</p>
+    </div>
+    <div class="history-grid" id="histGrid"></div>
+    <!-- POEM RIVER section merged here -->
+    <div style="margin-top:3rem">
+      <div class="poem-river-title" style="text-align:center;margin-bottom:1.5rem">
+        <h2 style="font-family:ZCOOL XiaoWei,KaiTi,serif;font-size:clamp(1.4rem,3vw,2rem);color:#2a1a08;margin-bottom:.5rem">诗河 · 千年前的心跳</h2>
+        <p style="font-size:.85rem;color:#6b4c32;letter-spacing:.12em">点击诗句，感受唐代无名诗人的心声</p>
+      </div>
+      <div class="river-rows" id="riverRows"></div>
+      <div class="artifact-carousel" id="artCarousel"></div>
+    </div>
+    <div style="text-align:center;padding:1.5rem 0">
+      <button class="btn-next" onclick="goPage(3)"><span>写下你的心声</span> <span>&#8594;</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- page 2 merged into page 1 -->
+
+<!-- ══════════ PAGE 3: 采言壁 ══════════ -->
+<div class="page" id="p3">
+  <div class="caiyan-body">
+    <div class="caiyan-label">采 言 壁</div>
+    <div class="caiyan-sub">此刻，你最想说的一句话是什么？</div>
+    <div class="caiyan-input-wrap">
+      <input class="caiyan-input" id="winp" type="text" maxlength="50" placeholder="写下你的心声……" oninput="onWI()">
+      <div class="caiyan-count">字数：<span id="wc">0</span> / 50</div>
+    </div>
+    <div style="font-size:.68rem;color:#b0a090;margin-bottom:.5rem;letter-spacing:.1em;text-align:center">写好后，轻触下方按钮</div>
+    <button class="btn-next caiyan-btn" id="analyzeBtn" onclick="analyze()" disabled>
+      <span class="dot-pulse"></span> <span>感知情绪 · 匹配古诗</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4: EMOTION RESULT ══════════ -->
+<div class="page" id="p4">
+  <div class="emo-body">
+    <div class="emo-card">
+      <div class="emo-badge" id="emoBadge"></div>
+      <div class="emo-your-word" id="emoWord"></div>
+      <div class="emo-poem" id="emoPoemText"></div>
+      <div class="emo-source" id="emoPoemSrc"></div>
+      <div class="emo-reason" id="emoReason"></div>
+      <div style="margin-top:1rem;font-size:.75rem;color:#a09080;display:none" id="moodRef"></div>
+      <div class="craftsman-reply" id="crReply">
+        <div class="cr-header">
+          <div class="cr-avatar">&#129521;</div>
+          <div class="cr-name">唐 · 铜官窑工回信</div>
+        </div>
+        <div class="cr-text" id="crText"></div>
+      </div>
+    </div>
+    <button class="btn-next" onclick="goPage(5)"><span>入瓷 · 共写一首诗</span> <span>&#8594;</span></button>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5: 入瓷 ══════════ -->
+<div class="page" id="p5">
+  <div class="ruci-body">
+    <div class="vessel-panel">
+      <div class="sec-hd">虚拟拉坯 · 塑你的瓷</div>
+      <canvas id="vc" width="320" height="400"></canvas>
+      <div class="tabs">
+        <button class="tab active" onclick="stab('shape')">器型</button>
+        <button class="tab" onclick="stab('size')">尺寸</button>
+        <button class="tab" onclick="stab('glaze')">釉色</button>
+        <button class="tab" onclick="stab('pat')">花纹</button>
+      </div>
+      <div class="tpanel active" id="tp-shape">
+        <div class="opt-row">
+          <button class="opt-btn active" onclick="setShape('ewer')" id="sh-ewer">执壶</button>
+          <button class="opt-btn" onclick="setShape('bowl')" id="sh-bowl">碗盏</button>
+          <button class="opt-btn" onclick="setShape('jar')" id="sh-jar">罐坛</button>
+          <button class="opt-btn" onclick="setShape('vase')" id="sh-vase">花瓶</button>
+          <button class="opt-btn" onclick="setShape('cup')" id="sh-cup">酒杯</button>
+        </div>
+      </div>
+      <div class="tpanel" id="tp-size">
+        <div class="ctrl-row"><span class="ctrl-lbl">高度</span><input class="ctrl-sl" type="range" id="vh" min="35" max="90" value="62" oninput="uv()"><span class="ctrl-val" id="vh-v">62</span></div>
+        <div class="ctrl-row"><span class="ctrl-lbl">腰围</span><input class="ctrl-sl" type="range" id="vb" min="25" max="80" value="50" oninput="uv()"><span class="ctrl-val" id="vb-v">50</span></div>
+        <div class="ctrl-row"><span class="ctrl-lbl">口径</span><input class="ctrl-sl" type="range" id="vm" min="12" max="65" value="30" oninput="uv()"><span class="ctrl-val" id="vm-v">30</span></div>
+        <div class="ctrl-row"><span class="ctrl-lbl">底足</span><input class="ctrl-sl" type="range" id="vf" min="12" max="42" value="22" oninput="uv()"><span class="ctrl-val" id="vf-v">22</span></div>
+      </div>
+      <div class="tpanel" id="tp-glaze">
+        <div class="sw-row">
+          <div class="sw" style="background:#7aaa8e" onclick="setGlaze('celadon','#7aaa8e','#3d6b52')" id="sw-celadon"></div>
+          <div class="sw" style="background:#8b5e3c" onclick="setGlaze('brown','#8b5e3c','#5c3518')" id="sw-brown"></div>
+          <div class="sw" style="background:#e8d5b8" onclick="setGlaze('white','#e8d5b8','#c8a882')" id="sw-white"></div>
+          <div class="sw active" style="background:#c8a86e" onclick="setGlaze('amber','#c8a86e','#8a7040')" id="sw-amber"></div>
+          <div class="sw" style="background:#2d5a7a" onclick="setGlaze('blue','#2d5a7a','#1a3a52')" id="sw-blue"></div>
+          <div class="sw" style="background:#8a2b2b" onclick="setGlaze('red','#8a2b2b','#5c1818')" id="sw-red"></div>
+        </div>
+        <div class="ctrl-row"><span class="ctrl-lbl">光泽</span><input class="ctrl-sl" type="range" id="vgl" min="0" max="100" value="60" oninput="uv()"><span class="ctrl-val" id="vgl-v">60</span></div>
+      </div>
+      <div class="tpanel" id="tp-pat">
+        <div class="opt-row">
+          <button class="opt-btn active" onclick="setPat('poem')" id="pt-poem">诗文</button>
+          <button class="opt-btn" onclick="setPat('cloud')" id="pt-cloud">云纹</button>
+          <button class="opt-btn" onclick="setPat('fish')" id="pt-fish">鱼纹</button>
+          <button class="opt-btn" onclick="setPat('lotus')" id="pt-lotus">莲纹</button>
+          <button class="opt-btn" onclick="setPat('none')" id="pt-none">素面</button>
+        </div>
+        <div class="ctrl-row"><span class="ctrl-lbl">密度</span><input class="ctrl-sl" type="range" id="vpd" min="10" max="100" value="55" oninput="uv()"><span class="ctrl-val" id="vpd-v">55</span></div>
+      </div>
+    </div>
+    <div class="calli-panel">
+      <div class="sec-hd" style="font-family:'ZCOOL XiaoWei','KaiTi',serif;font-size:1.1rem;color:var(--clay-l);letter-spacing:.12em">褐彩书法 · 今人与古人的诗</div>
+      <div class="calli-preview">
+        <div class="calli-under" id="cu"></div>
+        <div class="calli-top" id="ct" style="opacity:.3">你的心声<br>将书于此</div>
+      </div>
+      <div style="font-size:.68rem;color:#b0a090;margin-bottom:.4rem;letter-spacing:.1em">轻触，让AI将你的心声写入瓷器</div>
+      <button class="btn-action" id="gbtn" onclick="genCalli()"><span class="dot-pulse"></span> AI 书写褐彩 · 共成一瓷</button>
+      <div class="calli-info" id="calliInfo"></div>
+      <button class="btn-next" id="toKiln" style="display:none" onclick="goPage(6)"><span>入窑烧制</span> <span>&#8594;</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6: KILN ══════════ -->
+<div class="page" id="p6">
+  <div class="kiln-body">
+    <h2>窑火 · 永恒的仪式</h2>
+    <canvas id="kc" width="780" height="400"></canvas>
+    <div class="kiln-status" id="kstat">虚拟柴窑，等待你的瓷器入窑</div>
+    <div class="kiln-actions">
+      <div style="font-size:.68rem;color:rgba(200,168,130,.5);margin-bottom:.5rem;letter-spacing:.1em;text-align:center">准备好了？点击入窑，见证窑火的魔法</div>
+      <button class="btn-fire" id="fbtn" onclick="startFire()">入窑烧制</button>
+      <button class="btn-interact" id="addWoodBtn" onclick="addWood()">&#127795; 添柴</button>
+      <button class="btn-interact" id="fanBtn" onclick="fanFire()">&#128168; 扇风</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 7: ARTIFACT ══════════ -->
+<div class="page" id="p7">
+  <div class="art-body">
+    <h2>&#127912; 诗瓷数字藏品</h2>
+    <div class="art-canvas-wrap"><canvas id="artCanvas" width="960" height="1600"></canvas></div>
+    <div class="art-details">
+      <div class="art-item"><div class="art-label">今人之言</div><div class="art-val" id="arWord"></div></div>
+      <div class="art-item"><div class="art-label">情绪感知</div><div class="art-val" id="arEmo"></div></div>
+      <div class="art-item"><div class="art-label">千年回声</div><div class="art-val" id="arPoem"></div></div>
+      <div class="art-item"><div class="art-label">器型釉色</div><div class="art-val" id="arVessel"></div></div>
+    </div>
+    <div class="yaobian-card" id="ybCard">
+      <div class="yb-title">窑 变 · 拥抱不完美</div>
+      <div class="yb-name" id="ybName"></div>
+      <div class="yb-desc" id="ybDesc"></div>
+    </div>
+    <div class="art-insight">
+      <div class="art-insight-title">诗意解读</div>
+      <div class="art-insight-text" id="arInterp"></div>
+      <div class="art-insight-modern" id="arModern"></div>
+    </div>
+    <div class="art-cert">
+      <div class="art-cert-title">诗瓷守护者</div>
+      <div class="art-cert-sub">此瓷承载今人心声 与千年前无名诗人共处一釉</div>
+      <div class="art-cert-id" id="arCertId"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn-kintsugi" onclick="openV360()" style="border-color:rgba(212,184,150,.35);color:var(--clay)">&#128269; 360° 赏瓷</button>
+      <button class="btn-save" onclick="saveAsPNG()">&#128247; 保存藏品图片</button>
+      <button class="btn-kintsugi" onclick="openKintsugi()">&#10024; 金缮 · 碎瓷拼合</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════ DATA ═══════ */
+const POEMS=[
+  {t:"君生我未生，我生君已老。",e:"miss",s:"长沙窑出土",i:"时间的错位令两条生命轨道无法交汇，写尽所有来不及的心意。",m:"缘分总在错的时间出现——今人与古人的遗憾何其相似。"},
+  {t:"白玉非为宝，千金我不需。",e:"hope",s:"长沙窑出土",i:"以白玉千金为反衬，道出内心所求远超物质。",m:"在量化一切的时代，有些东西仍无法定价。"},
+  {t:"离国离家整日愁，忍将泪眼更登楼。",e:"regret",s:"长沙窑出土",i:"客居异乡以登楼排愁，克制中藏着更深的悲伤。",m:"漂泊在外的人都懂：思乡不只是念一个地方。"},
+  {t:"人归千里外，心赤何处安。",e:"miss",s:"长沙窑出土",i:"人在千里之外，心如赤子无处安放。",m:"身体可以移动，但心的根始终钉在某个地方。"},
+  {t:"春水满四泽，夏云多奇峰。",e:"joy",s:"长沙窑出土",i:"春水丰沛夏云壮丽，自然之美令人心旷神怡。",m:"放下手机抬头看——世界从未停止美丽。"},
+  {t:"一别行千里，来时未有期。",e:"miss",s:"长沙窑出土",i:"分别即是无期，千里隔断相见。",m:"每一次告别都可能是最后一次。"},
+  {t:"天下有情人，梦中长相见。",e:"miss",s:"长沙窑出土",i:"以梦境延续相思——梦是情感最后的避难所。",m:"思念到深处，连梦里都不舍得醒。"},
+  {t:"无事莫苦思，苦思损精神。",e:"hope",s:"长沙窑出土",i:"告诫世人不要过度忧虑，顺应生命的流动。",m:"千年前的劝告，今天读来格外中肯。"},
+  {t:"书来寄消息，千万倍珍重。",e:"miss",s:"长沙窑出土",i:"以书信寄情，每一字都是跨越距离的牵挂。",m:"当我们秒回消息时，想象等一封信几个月的心情。"},
+  {t:"男儿重义气，何用钱刀为。",e:"hope",s:"长沙窑出土",i:"将义气置于金钱之上，彰显朴素而坚定的价值观。",m:"有些东西依然无法用数字衡量。"},
+  {t:"岁岁长相见，日日眉上眉。",e:"joy",s:"长沙窑出土",i:"岁岁日日相守的渴望，情感朴实真挚。",m:"最美的感情是每天都能见到，每天都不觉得腻。"},
+  {t:"入泥三分深，出土万年香。",e:"hope",s:"长沙窑出土",i:"深入泥土的历练换来千年芬芳——磨砺出价值。",m:"压着你的重担，也许正在塑造你。"},
+  {t:"不经冬寒苦，难得梅花香。",e:"hope",s:"长沙窑出土",i:"梅花经冬方香，寒苦是香气的代价。",m:"所有你正在经历的困难，都是未来最有力量的故事。"},
+  {t:"此心安处是吾乡。",e:"hope",s:"长沙窑出土",i:"内心安定之处即为故乡，归属感源自内心。",m:"在城市漂泊的人终于明白：家是一种感觉。"},
+  {t:"长恨人心不如水，等闲平地起波澜。",e:"regret",s:"长沙窑出土",i:"以水的平静对比人心善变，感叹世情无常。",m:"网络时代人心更难预测。"},
+  {t:"少年心似铁，到老随波流。",e:"regret",s:"长沙窑出土",i:"少年坚定与老来随顺——岁月磨去棱角。",m:"你还记得十八岁时立下的誓言吗？"},
+  {t:"江上往来人，但爱鲈鱼美。",e:"joy",s:"长沙窑出土",i:"借鲈鱼之美写世俗生活的满足与平淡之乐。",m:"人生中最珍贵的快乐往往藏在一顿好饭里。"},
+  {t:"人生自古谁无死，留取丹心照汗青。",e:"hope",s:"长沙窑出土",i:"以生死大义立志——死亡不可避免但精神永存。",m:"我们都会消失，但做过的事爱过的人会继续存在。"},
+];
+const EMO={miss:{l:"思念",c:"miss"},hope:{l:"希望",c:"hope"},regret:{l:"遗憾",c:"regret"},joy:{l:"欢喜",c:"joy"}};
+
+const HIST=[
+  {era:'公元618-907',name:'长沙窑的诞生',desc:'唐代湖南铜官，无名工匠烧制出最早的釉下彩绘瓷器。',scene:'dawn',
+   detail:'长沙窑，又称铜官窑，位于今湖南省长沙市望城区铜官街道，始烧于初唐，兴盛于中晚唐。它是中国陶瓷史上最早采用釉下多彩装饰工艺的窑场之一，也是最早将诗文题写于瓷器之上的窑场。窑址面积约50万平方米，出土文物超过万件。长沙窑突破了唐代「南青北白」的单色釉传统，创造性地使用铜、铁等金属氧化物作为着色剂，在釉下绘制褐、绿、蓝等多种色彩的图案与文字。',
+   source:'资料来源：长沙铜官窑国家考古遗址公园、湖南省博物馆'},
+  {era:'海上丝绸之路',name:'黑石号沉船',desc:'满载六万七千件长沙窑瓷器的商船，沉睡千年后重见天日。',scene:'ship',
+   detail:'1998年，德国打捞公司在印度尼西亚勿里洞岛海域发现了一艘唐代阿拉伯商船残骸，因打捞地点附近有一块黑色大礁石，故命名为「黑石号」(Batu Hitam)。船上共出水文物约67000件，其中长沙窑瓷器约56500件，占总数的84%。这是迄今为止发现的规模最大的唐代海上贸易实物证据，直接证明了长沙窑产品通过海上丝绸之路远销至中东和非洲地区。黑石号沉船的发现，彻底改写了人们对唐代海上贸易规模的认知，也让长沙窑从默默无闻的地方窑场一跃成为世界级文化遗产。',
+   source:'资料来源：新加坡亚洲文明博物馆'},
+  {era:'工匠的秘密',name:'写诗入瓷',desc:'普通工匠将心声写在胚胎上，120余首无名诗人的情感烧进釉里。',scene:'write',
+   detail:'在出土的长沙窑瓷器中，发现了120余首题写在器物上的诗文。这些诗绝大多数不见于《全唐诗》等现存文献，是普通窑工和商贩的即兴之作。它们以褐彩直接书写在瓷器胚体上，内容涵盖思乡、送别、劝学、经商、爱情等日常主题。书写方式随意自然，有的字迹潦草，有的还有错别字——恰恰是这种「不完美」让我们听到了千年前普通人最真实的心跳。其中最著名的「君生我未生，我生君已老」被认为是中国最早的民间爱情诗之一，感动了无数今人。',
+   source:'资料来源：湖南省文物考古研究所《长沙窑》'},
+  {era:'釉色革命',name:'褐彩之美',desc:'铁锈褐彩在青釉上自由流淌，每一件都是窑火的即兴诗。',scene:'glaze',
+   detail:'长沙窑最具标志性的装饰技法是釉下褐绿彩。工匠以含铁的褐色料和含铜的绿色料在素烧后的胎体上绘画或书写，再罩上一层青釉入窑烧制。由于每次烧制时窑内温度、气氛、位置各不相同，相同的配方会呈现出千变万化的色彩效果。褐彩可能呈现出从深酱色到浅黄色的丰富色阶，绿彩则有翠绿、蓝绿、黄绿之分。这种「不可控」恰恰是长沙窑的魅力所在——每一件产品都是孤品，永远无法精确复制。',
+   source:'资料来源：故宫博物院陶瓷研究所、《中国陶瓷史》'},
+];
+
+/* ═══════ STATE ═══════ */
+const S={page:0,word:"",emotion:"",poem:null,insight:"",
+  shape:"ewer",gc:"#7aaa8e",gd:"#3d6b52",gn:"青釉",pattern:"poem",muted:false,
+  woodCount:0,fanCount:0};
+const V={h:62,b:50,m:30,f:22,gl:60,pd:55};
+let currentPage=0;
+const TOTAL_PAGES=8;
+
+/* ═══════ NAVIGATION ═══════ */
+function goPage(n){
+  if(n===currentPage)return;
+  const old=document.getElementById('p'+currentPage);
+  const nw=document.getElementById('p'+n);
+  if(old){old.classList.remove('active');}
+  if(nw){nw.classList.add('active');}
+  window.scrollTo(0,0);
+  currentPage=n;
+  const progMap={0:0,1:16,3:32,4:48,5:64,6:80,7:100};document.getElementById('pf').style.width=(progMap[n]||0)+'%';
+  const backBtn=document.getElementById('backBtn');
+  backBtn.classList.toggle('hidden',n===0);
+  const steps=['','长沙窑·诗河','','采言壁','情绪共鸣','入瓷','窑火','藏品'];
+  document.getElementById('topStep').textContent=steps[n]||'';
+  /* dark topbar for kiln page */
+  const tb=document.getElementById('topbar');
+  if(n===6){tb.style.background='linear-gradient(to bottom,rgba(8,4,0,.92) 60%,transparent)';tb.style.borderBottom='none';
+    document.querySelector('.topbar-title').style.color='#c8a882';document.querySelector('.topbar-step').style.color='#8a7050';
+    document.getElementById('backBtn').style.borderColor='rgba(200,168,130,.25)';document.getElementById('backBtn').style.color='#c8a882';
+  } else {tb.style.background='';tb.style.borderBottom='';
+    document.querySelector('.topbar-title').style.color='';document.querySelector('.topbar-step').style.color='';
+    document.getElementById('backBtn').style.borderColor='';document.getElementById('backBtn').style.color='';
+  }
+  if(n===1){buildHistCards();buildRiver();}
+  /* river now built with page 1 */
+  if(n===5)initVessel();
+  if(n===6)initKiln();
+}
+function goBack(){
+  const map={1:0,3:1,4:3,5:4,6:5,7:6};
+  goPage(map[currentPage]||0);
+}
+
+/* ═══════ AUDIO ═══════ */
+let AC=null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC;}
+function toggleMute(){S.muted=!S.muted;document.getElementById('audBtn').textContent=S.muted?'\u{1F509}':'\u{266B}';if(window._musicMaster)window._musicMaster.gain.setTargetAtTime(S.muted?0:0.18,ac().currentTime,0.3);}
+
+/* TTS removed - music only */
+
+
+/* kiln sounds */
+function sndDoor(){if(S.muted)return;const a=ac(),g=a.createGain();g.gain.value=.45;g.connect(a.destination);const buf=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++){const t=i/a.sampleRate;d[i]=(Math.random()*2-1)*.3*Math.exp(-t*1.5)*Math.sin(Math.PI*2*50*t+Math.sin(Math.PI*2*3*t)*2);}const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=120;s.connect(f);f.connect(g);s.start();}
+function sndCrackle(dur){if(S.muted)return;const a=ac(),g=a.createGain();g.gain.value=.3;g.connect(a.destination);const len=Math.floor(a.sampleRate*Math.min(dur,10)),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++){const t=i/a.sampleRate;d[i]=(Math.random()*2-1)*.25*(0.5+0.5*Math.sin(t*1.3)*Math.sin(t*2.1));}const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=380;f.Q.value=.6;const env=a.createGain();env.gain.setValueAtTime(0,a.currentTime);env.gain.linearRampToValueAtTime(1,a.currentTime+1);env.gain.setValueAtTime(1,a.currentTime+dur-1.5);env.gain.linearRampToValueAtTime(0,a.currentTime+dur);s.connect(f);f.connect(env);env.connect(g);s.start();}
+function sndWood(){if(S.muted)return;const a=ac(),g=a.createGain();g.gain.value=.5;g.connect(a.destination);const len=Math.floor(a.sampleRate*.12),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++){const t=i/a.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-t*30)*.5;}const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=400;s.connect(f);f.connect(g);s.start();}
+function sndFan(){if(S.muted)return;const a=ac(),g=a.createGain();g.gain.value=.28;g.connect(a.destination);const len=Math.floor(a.sampleRate*.8),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++){const t=i/a.sampleRate;d[i]=(Math.random()*2-1)*.15*Math.exp(-t*.8);}const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1500;s.connect(f);f.connect(g);s.start();}
+function sndComplete(){if(S.muted)return;const a=ac(),g=a.createGain();g.gain.value=.5;g.connect(a.destination);[440,880,1318].forEach((freq,i)=>{const o=a.createOscillator(),env=a.createGain();o.type='sine';o.frequency.value=freq*(1+i*.003);env.gain.setValueAtTime(0,a.currentTime+i*.06);env.gain.linearRampToValueAtTime(.22,a.currentTime+i*.06+.01);env.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.06+4);o.connect(env);env.connect(g);o.start(a.currentTime+i*.06);o.stop(a.currentTime+5);});}
+
+/* ═══════ HISTORY CARDS ═══════ */
+function buildHistCards(){
+  const grid=document.getElementById('histGrid');
+  if(grid.children.length)return;
+  HIST.forEach((h,i)=>{
+    const card=document.createElement('div');card.className='hist-card';
+    const cv=document.createElement('canvas');cv.width=340;cv.height=180;
+    drawHistScene(cv,h.scene);
+    const body=document.createElement('div');body.className='hist-card-body';
+    body.innerHTML='<div class="hist-era">'+h.era+'</div><div class="hist-name">'+h.name+'</div><div class="hist-desc">'+h.desc+'</div><div class="hist-expand">点击了解更多 &#8594;</div>';
+    card.appendChild(cv);card.appendChild(body);
+    card.onclick=()=>openModal(i);
+    grid.appendChild(card);
+  });
+}
+
+function drawHistScene(cv,scene){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#100800';ctx.fillRect(0,0,W,H);
+  if(scene==='dawn'){
+    const g=ctx.createRadialGradient(W/2,H,10,W/2,H,H*.8);
+    g.addColorStop(0,'rgba(240,168,48,.32)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.beginPath();ctx.moveTo(40,H);ctx.lineTo(40,H*.45);ctx.bezierCurveTo(40,H*.12,W-40,H*.12,W-40,H*.45);ctx.lineTo(W-40,H);ctx.closePath();
+    ctx.fillStyle='#1a0c04';ctx.fill();ctx.strokeStyle='rgba(200,168,130,.3)';ctx.lineWidth=1;ctx.stroke();
+    const dg=ctx.createRadialGradient(W/2,H*.65,2,W/2,H*.65,40);dg.addColorStop(0,'rgba(255,140,0,.5)');dg.addColorStop(1,'transparent');ctx.fillStyle=dg;ctx.fillRect(W/2-40,H*.4,80,H*.5);
+  } else if(scene==='ship'){
+    for(let w=0;w<5;w++){ctx.beginPath();ctx.moveTo(0,H*.5+w*9);for(let x=0;x<=W;x+=10)ctx.lineTo(x,H*.5+w*9+Math.sin(x*.1+w)*(5-w));ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=`rgba(25,55,85,${.25+w*.12})`;ctx.fill();}
+    ctx.beginPath();ctx.moveTo(W*.08,H*.42);ctx.bezierCurveTo(W*.06,H*.52,W*.9,H*.56,W*.92,H*.42);ctx.lineTo(W*.82,H*.34);ctx.lineTo(W*.18,H*.34);ctx.closePath();ctx.fillStyle='#2a1a08';ctx.fill();ctx.strokeStyle='rgba(200,168,130,.35)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*.5,H*.34);ctx.lineTo(W*.5,H*.08);ctx.strokeStyle='rgba(200,168,130,.4)';ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*.5,H*.1);ctx.lineTo(W*.72,H*.26);ctx.lineTo(W*.5,H*.26);ctx.closePath();ctx.fillStyle='rgba(139,94,60,.45)';ctx.fill();
+  } else if(scene==='write'){
+    ctx.fillStyle='#1e1006';ctx.fillRect(0,H*.58,W,H*.42);ctx.strokeStyle='rgba(200,168,130,.18)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(0,H*.58);ctx.lineTo(W,H*.58);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(W*.38,H*.48,22,32,0,0,Math.PI*2);ctx.fillStyle='rgba(122,170,142,.6)';ctx.fill();ctx.strokeStyle='rgba(200,168,130,.35)';ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*.62,H*.18);ctx.lineTo(W*.5,H*.52);ctx.strokeStyle='rgba(200,168,130,.55)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.font="9px 'Ma Shan Zheng',serif";ctx.fillStyle='rgba(50,20,5,.8)';ctx.textAlign='center';ctx.fillText('君',W*.38,H*.44);ctx.fillText('生',W*.38,H*.55);
+  } else {
+    const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(122,170,142,.2)');g.addColorStop(.5,'rgba(240,168,48,.15)');g.addColorStop(1,'rgba(139,94,60,.2)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    [[W*.18,H*.55,16,24],[W*.38,H*.5,20,32],[W*.58,H*.52,18,28],[W*.78,H*.56,14,20]].forEach(([x,y,rw,rh])=>{
+      ctx.beginPath();ctx.ellipse(x,y,rw,rh,0,0,Math.PI*2);ctx.fillStyle=['#7aaa8e','#8b5e3c','#c9a227','#e8d5b8'][Math.floor(Math.random()*4)];ctx.globalAlpha=.6;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='rgba(200,168,130,.3)';ctx.stroke();
+    });
+  }
+}
+
+function openModal(i){
+  const h=HIST[i];
+  document.getElementById('mEra').textContent=h.era;
+  document.getElementById('mTitle').textContent=h.name;
+  document.getElementById('mText').innerHTML=h.detail.split('\n\n').map(p=>'<p>'+p+'</p>').join('');
+  document.getElementById('mSrc').textContent=h.source;
+  document.getElementById('histModal').classList.add('show');
+}
+function closeModal(){document.getElementById('histModal').classList.remove('show');}
+
+/* ═══════ POEM RIVER ═══════ */
+function buildRiver(){
+  const rows=document.getElementById('riverRows');
+  if(rows.children.length)return;
+  /* create two scrolling rows */
+  const r1=document.createElement('div');r1.className='river-row';r1.id='rr1';
+  const r2=document.createElement('div');r2.className='river-row';r2.id='rr2';
+  POEMS.forEach((p,i)=>{
+    const el=document.createElement('span');el.className='poem-chip';
+    el.textContent=p.t;el.title=p.s;
+    el.onclick=()=>{
+      document.querySelectorAll('.poem-chip').forEach(x=>x.classList.remove('lit'));
+      el.classList.add('lit');
+      /* show poem overlay */
+      showPoemOverlay(p);
+    };
+    (i%2===0?r1:r2).appendChild(el);
+  });
+  rows.appendChild(r1);rows.appendChild(r2);
+  /* auto-scroll */
+  let p1=0,p2=0;
+  setInterval(()=>{p1+=0.6;if(p1>r1.scrollWidth-r1.clientWidth)p1=0;r1.scrollLeft=p1;},18);
+  setInterval(()=>{p2+=0.5;if(p2>r2.scrollWidth-r2.clientWidth)p2=0;r2.scrollLeft=r2.scrollWidth-r2.clientWidth-p2;},22);
+  /* build 3D carousel with real images */
+  buildCarousel();
+  /* start music */
+  startMusic();
+}
+
+function showPoemOverlay(p){
+  let ov=document.getElementById('poemOv');
+  if(!ov){
+    ov=document.createElement('div');ov.id='poemOv';
+    ov.style.cssText='position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,7,4,.92);cursor:pointer;';
+    ov.onclick=()=>ov.style.display='none';
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML='<div style="text-align:center;max-width:460px;padding:3rem 2rem;animation:fadeIn .5s both"><div style="font-family:Ma Shan Zheng,KaiTi,cursive;font-size:2rem;color:var(--clay-l);line-height:2;margin-bottom:1.5rem;letter-spacing:.08em">'+p.t+'</div><div style="width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:0 auto 1.2rem"></div><div style="font-size:.82rem;color:var(--text2);letter-spacing:.25em;margin-bottom:.8rem">'+p.s+'</div><div style="font-family:Noto Serif SC,STSong,serif;font-size:.88rem;color:var(--text3);line-height:1.9;font-style:italic">'+p.i+'</div><div style="margin-top:1.5rem;font-size:.7rem;color:var(--text3);opacity:.5">点击任意处关闭</div></div>';
+  ov.style.display='flex';
+}
+
+const ARTIFACT_IMGS=[
+  {label:'君生我未生 诗文壶',src:'data:image/jpeg;base64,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'},
+  {label:'青釉诗文注子',src:'data:image/jpeg;base64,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'},
+  {label:'褐彩贴花窑变壶',src:'data:image/jpeg;base64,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'},
+  {label:'黄釉诗文注子',src:'data:image/jpeg;base64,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'},
+  {label:'黄釉褐彩注子',src:'data:image/jpeg;base64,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'},
+  {label:'褐彩诗文碗',src:'data:image/jpeg;base64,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'},
+];
+
+function buildCarousel(){
+  const wrap=document.getElementById('artCarousel');
+  if(!wrap||wrap.children.length)return;
+  const ring=document.createElement('div');ring.className='carousel-ring';
+  ARTIFACT_IMGS.forEach((a,i)=>{
+    const item=document.createElement('div');item.className='carousel-item';
+    const angle=(i/ARTIFACT_IMGS.length)*360;
+    item.style.transform='rotateY('+angle+'deg) translateZ(220px)';
+    const img=document.createElement('img');img.src=a.src;img.alt=a.label;img.loading='lazy';
+    const sp=document.createElement('span');sp.textContent=a.label;
+    item.appendChild(img);item.appendChild(sp);
+    ring.appendChild(item);
+  });
+  wrap.appendChild(ring);
+}
+
+/* Ancient-style pentatonic music */
+let musicStarted=false;
+function startMusic(){
+  if(musicStarted)return;musicStarted=true;
+  const a=ac();
+  a.resume();
+  const master=a.createGain();master.gain.value=0.18;master.connect(a.destination);
+  window._musicMaster=master;
+  /* low pad drones - A pentatonic */
+  [110,146.8,164.8,220,246.9].forEach((f,i)=>{
+    const o=a.createOscillator(),g=a.createGain();
+    o.type=i<2?'sine':'triangle';o.frequency.value=f;
+    g.gain.value=0.12/(i+1);
+    o.connect(g);g.connect(master);o.start();
+  });
+  /* guqin-like arp */
+  const scale=[220,261.6,293.7,349.2,392,440,523.3,587.3,698.5,784];
+  const patterns=[[0,4,7,9,7,4,2,0],[2,5,7,5,0,4,7,9],[0,2,5,9,7,5,2,4],[7,5,2,0,4,9,7,5]];
+  let pi=0,nt=a.currentTime+1.5;
+  function schedArp(){
+    const pat=patterns[pi%patterns.length];pi++;
+    pat.forEach((si,ni)=>{
+      const t=nt+ni*0.32;const freq=scale[si%scale.length];
+      const o=a.createOscillator(),env=a.createGain(),flt=a.createBiquadFilter();
+      o.type='triangle';o.frequency.value=freq;
+      flt.type='lowpass';flt.frequency.value=2200;flt.Q.value=0.7;
+      env.gain.setValueAtTime(0,t);
+      env.gain.linearRampToValueAtTime(0.22,t+0.03);
+      env.gain.exponentialRampToValueAtTime(0.001,t+1.3);
+      o.connect(flt);flt.connect(env);env.connect(master);
+      o.start(t);o.stop(t+1.4);
+      /* shimmer */
+      const o2=a.createOscillator(),e2=a.createGain();
+      o2.type='sine';o2.frequency.value=freq*2.003;
+      e2.gain.setValueAtTime(0,t);e2.gain.linearRampToValueAtTime(0.06,t+0.02);
+      e2.gain.exponentialRampToValueAtTime(0.001,t+0.8);
+      o2.connect(e2);e2.connect(master);o2.start(t);o2.stop(t+0.9);
+    });
+    nt+=pat.length*0.32+(2+Math.random()*3);
+    setTimeout(schedArp,(pat.length*0.32+1)*1000);
+  }
+  schedArp();
+}
+
+/* ═══════ 采言壁 ═══════ */
+function onWI(){
+  const v=document.getElementById('winp').value;
+  document.getElementById('wc').textContent=v.length;
+  document.getElementById('analyzeBtn').disabled=v.trim().length<2;
+  S.word=v;
+}
+
+/* ═══════ EMOTION ANALYSIS ═══════ */
+async function analyze(){
+  const word=document.getElementById('winp').value.trim();
+  var ahint=document.getElementById('analyzeBtn').previousElementSibling;
+  if(ahint&&ahint.style)ahint.style.display='none';
+  if(!word)return;
+  showLoad('正在感知你的心声');
+  /* factor in initial mood selection */
+  const moodBoost={calm:'hope',hope:'hope',think:'regret',tired:'regret',miss:'miss'};
+  if(S.initialMood&&moodBoost[S.initialMood]){
+    /* mood gives a slight nudge to matching */
+    S.moodInfluence=S.initialMood;
+  }
+  const local=localScore(word);
+  S.emotion=local.emotion;S.poem=local.poem;
+  hideLoad();
+  showEmoResult(local.reason);
+  goPage(4);
+  /* craftsman AI reply */
+  getCraftsmanReply(word);
+  /* try AI in bg */
+  try{
+    const poemList=POEMS.map((p,i)=>i+': '+p.t).join('\n');
+    const body=JSON.stringify({prompt:'分析心声的情感并匹配诗句。\n心声: '+word+'\n情绪(四选一): miss思念 hope希望 regret遗憾 joy欢喜\n诗句:\n'+poemList+'\n只返回JSON: {"emotion":"miss","index":0,"reason":"原因"}',max_tokens:300});
+    const res=await fetch('/.netlify/functions/claude',{method:'POST',headers:{'Content-Type':'application/json'},body:body});
+    if(!res.ok)throw new Error();
+    const d=await res.json();const m=d.text.match(/\{[^{}]+\}/);
+    if(m){const p=JSON.parse(m[0]);if(['miss','hope','regret','joy'].includes(p.emotion)&&p.index>=0&&p.index<POEMS.length){S.emotion=p.emotion;S.poem=POEMS[p.index];showEmoResult(p.reason||'');}}
+  }catch(e){}
+}
+
+/* local craftsman replies - no API needed */
+const CRAFT_REPLIES={
+  miss:[
+    '我也想家。每次开窑，看到火光映在釉面上，就想起老家门前那棵槐树。想念不是坏事，说明心里还有温度。',
+    '千里之外，心仍赤热。我烧了一辈子瓷，最好的那窑，是想着远方的人时烧的。思念是最好的柴火。',
+    '你说的这些，我都懂。那年商船走了，带走了我写的诗。不知道千里之外的人看到会不会笑。但写下来，心就不那么沉了。',
+  ],
+  hope:[
+    '好啊，有期待就好。我当年学烧瓷时，师父说："泥不怕捏坏，坏了重来就是。"你也一样，大胆往前走。',
+    '入泥三分深，出土万年香。你现在吃的苦，将来都会变成釉色。我信你。',
+    '我见过最好的瓷器，都是在最难烧的那窑里出来的。温度到了，一切自然通透。再等等。',
+  ],
+  regret:[
+    '我也有遗憾。有一首诗，写到一半手抖了，一个字歪了。但后来我想，歪了也好——这才像真的。完美的东西反而假。',
+    '别怕碎。你知道吗，出土的瓷器没有一件是完整的，但每一件都比完整时更让人心动。碎过的东西，反而有了故事。',
+    '我烧坏过很多窑。有时候觉得泥土都在笑话我。但第二天太阳出来，我又揉了一团新泥。日子就是这么过的。',
+  ],
+  joy:[
+    '哈，看你高兴我也高兴！来，我在这件壶上多画个花，算是庆祝。人生得意时就该痛快笑！',
+    '好事要记住。我每烧成一件好瓷，就在窑壁上划一道。你看，这满墙的痕迹，都是开心过的证据。',
+    '春水满四泽，夏云多奇峰。你现在的心情，和一千年前写这首诗的那位窑工一模一样。开心是会传染的。',
+  ],
+};
+
+async function getCraftsmanReply(word){
+  const replyEl=document.getElementById('crReply');
+  const textEl=document.getElementById('crText');
+  /* try API first */
+  try{
+    const body=JSON.stringify({prompt:'你是一位唐代长沙窑的窑工，名叫阿土，朴实温暖有智慧。有人对你说："'+word+'"。请用窑工的口吻回信，80字以内，要有泥土和瓷器的比喻，温暖治愈但不说教，像朋友聊天。直接说话，不要引号不要前缀。',max_tokens:200});
+    const res=await fetch('/.netlify/functions/claude',{method:'POST',headers:{'Content-Type':'application/json'},body:body});
+    if(res.ok){const d=await res.json();if(d.text&&d.text.length>5){textEl.textContent=d.text.trim();replyEl.classList.add('show');return;}}
+  }catch(e){}
+  /* fallback to local */
+  const replies=CRAFT_REPLIES[S.emotion]||CRAFT_REPLIES.hope;
+  textEl.textContent=replies[Math.floor(Math.random()*replies.length)];
+  replyEl.classList.add('show');
+}
+
+function localScore(w){
+  const text=w.replace(/\s/g,'');
+  const scores={miss:0,hope:0,regret:0,joy:0};
+  const kw={miss:[[4,/想你|想他|想她|想家|思念|牵挂|念你|念家/],[3,/离别|分离|远方|异乡|漂泊|一个人|孤独|孤单|寂寞/],[3,/还记得|曾经|以前|那时候|回忆|往事|从前|过去/],[2,/等你|等他|盼|归|何时|不见|久违/],[2,/在哪|还好吗|你好吗|安好/],[1,/夜|月|梦|远|路|故乡|家乡/]],hope:[[4,/希望|梦想|相信|一定|总会|会好的|加油|努力|坚持/],[3,/期待|盼望|向往|渴望|憧憬|未来|明天/],[3,/祝|愿|祈|心愿|愿你|祝你/],[2,/成功|实现|突破|进步|成长/],[2,/勇敢|无惧|不怕|挑战|出发|开始/],[1,/光|春|暖|晴|阳光|花开|彩虹/]],regret:[[4,/遗憾|后悔|可惜|来不及|太晚了|错过|失去/],[4,/难过|伤心|心痛|心碎|痛苦|煎熬/],[3,/无奈|没办法|算了|认命|放弃|无力/],[3,/愁|忧|苦|哀|悲|哭|泪|叹|失落/],[3,/如果|要是|假如|当初|早知道|就好了/],[2,/不该|怎么|为什么|何必|何苦/],[2,/疲惫|累了|撑不住|太累|太苦/],[1,/秋|冬|雨|风|凉|冷|暗/]],joy:[[4,/开心|快乐|幸福|喜悦|高兴|欢乐|兴奋/],[3,/满足|知足|感恩|感谢|谢谢|幸运|庆幸/],[3,/成功了|做到了|终于|太好了|真好|棒|太棒了/],[2,/哈哈|嘻嘻|笑|乐|爽|舒服|轻松/],[2,/爱|喜欢|心动|美好|甜|温暖|治愈/],[1,/春|夏|阳|花|暖|亮|香/]]};
+  for(const[emo,pairs]of Object.entries(kw))for(const[wt,re]of pairs)if(re.test(text))scores[emo]+=wt;
+  if(/？|\?/.test(text))scores.miss+=1.5;
+  if(/！{2,}|!{2,}/.test(text))scores.joy+=2;
+  if(text.length<=4)scores.miss+=1;
+  if(/妈妈|爸爸|父母|家人|奶奶|爷爷|亲人|家/.test(text))scores.miss+=2;
+  if(/工作|考试|考研|面试|事业|目标/.test(text)){scores.hope+=1.5;scores.regret+=1;}
+  if(/不|没|无|难|苦|哭|痛|累/.test(text)&&scores.joy<2)scores.regret+=1.5;
+  let best='hope',bestScore=-1;
+  for(const[emo,sc]of Object.entries(scores))if(sc>bestScore){bestScore=sc;best=emo;}
+  if(bestScore===0)best='hope';
+  /* apply mood nudge */
+  const mb2={calm:'hope',hope:'hope',think:'regret',tired:'regret',miss:'miss'};
+  if(S.moodInfluence&&mb2[S.moodInfluence]){
+    const nudge=mb2[S.moodInfluence];
+    if(scores[nudge]>=bestScore*.6)best=nudge; /* only if mood-aligned score is close */
+  }
+  const cands=POEMS.filter(p=>p.e===best);
+  let bestPoem=cands[0]||POEMS[0],bestOv=-1;
+  for(const p of cands){let ov=0;for(const ch of text)if(p.t.includes(ch)&&/[\u4e00-\u9fff]/.test(ch))ov++;if(ov>bestOv){bestOv=ov;bestPoem=p;}}
+  const reasons={miss:'你的话里藏着深深的牵挂',hope:'字里行间透着对未来的期许',regret:'感受到一丝无法言说的遗憾',joy:'你的喜悦隐藏不住'};
+  return{emotion:best,poem:bestPoem,reason:reasons[best]};
+}
+
+function showEmoResult(reason){
+  const ei=EMO[S.emotion]||EMO.miss;
+  document.getElementById('emoBadge').className='emo-badge '+ei.c;
+  document.getElementById('emoBadge').textContent=ei.l;
+  document.getElementById('emoWord').textContent='你说："'+S.word+'"';
+  const pe=document.getElementById('emoPoemText');pe.textContent='';
+  S.poem.t.split('').forEach((c,i)=>setTimeout(()=>{pe.textContent+=c;},i*70));
+  document.getElementById('emoPoemSrc').textContent='—— '+S.poem.s;
+  document.getElementById('emoReason').textContent=reason;
+  /* show mood influence */
+  const moodNames={calm:'平静',hope:'期待',think:'思绪',tired:'疲惫',miss:'想念'};
+  const mRef=document.getElementById('moodRef');
+  if(mRef&&S.moodInfluence){
+    mRef.style.display='block';
+    mRef.textContent='参考维度: 你的初始情绪「'+moodNames[S.moodInfluence]+'」与心声文字共同影响了诗句匹配';
+  }
+}
+
+/* ═══════ VESSEL DRAWING ═══════ */
+function initVessel(){
+  if(S.word){document.getElementById('ct').textContent=S.word;document.getElementById('ct').style.opacity='1';}
+  if(S.poem)document.getElementById('cu').textContent=S.poem.t;
+  drawV();
+}
+function stab(name){
+  document.querySelectorAll('.tab').forEach((t,i)=>{const names=['shape','size','glaze','pat'];t.classList.toggle('active',names[i]===name);});
+  document.querySelectorAll('.tpanel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tp-'+name).classList.add('active');
+}
+function setShape(s){S.shape=s;document.querySelectorAll('#tp-shape .opt-btn').forEach(b=>b.classList.remove('active'));document.getElementById('sh-'+s).classList.add('active');drawV();}
+function setGlaze(name,c,d){S.gc=c;S.gd=d;S.gn={celadon:'青釉',brown:'褐釉',white:'白釉',amber:'黄釉',blue:'蓝釉',red:'红釉'}[name]||'青釉';document.querySelectorAll('.sw').forEach(s=>s.classList.remove('active'));document.getElementById('sw-'+name).classList.add('active');drawV();}
+function setPat(p){S.pattern=p;document.querySelectorAll('#tp-pat .opt-btn').forEach(b=>b.classList.remove('active'));document.getElementById('pt-'+p).classList.add('active');drawV();}
+function uv(){V.h=+document.getElementById('vh').value;document.getElementById('vh-v').textContent=V.h;V.b=+document.getElementById('vb').value;document.getElementById('vb-v').textContent=V.b;V.m=+document.getElementById('vm').value;document.getElementById('vm-v').textContent=V.m;V.f=+document.getElementById('vf').value;document.getElementById('vf-v').textContent=V.f;V.gl=+document.getElementById('vgl').value;document.getElementById('vgl-v').textContent=V.gl;V.pd=+document.getElementById('vpd').value;document.getElementById('vpd-v').textContent=V.pd;drawV();}
+
+function drawV(cvId,w,h){
+  const cv=document.getElementById(cvId||'vc'),ctx=cv.getContext('2d'),W=w||cv.width,H=h||cv.height;
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,sc=H/130,totalH=V.h*sc,top=(H-totalH)/2,bot=top+totalH;
+  let mW,bW,fW;
+  switch(S.shape){case'bowl':mW=V.m*sc*.9;bW=V.b*sc*.82;fW=V.f*sc*.38;break;case'jar':mW=V.m*sc*.48;bW=V.b*sc*.88;fW=V.f*sc*.56;break;case'vase':mW=V.m*sc*.38;bW=V.b*sc*.72;fW=V.f*sc*.36;break;case'cup':mW=V.m*sc*.62;bW=V.b*sc*.48;fW=V.f*sc*.33;break;default:mW=V.m*sc*.54;bW=V.b*sc*.76;fW=V.f*sc*.44;}
+  function vesselPath(){ctx.beginPath();if(S.shape==='bowl'){ctx.moveTo(cx-mW,top+6);ctx.bezierCurveTo(cx-mW*.86,top+totalH*.32,cx-bW,top+totalH*.72,cx-fW,bot);ctx.lineTo(cx+fW,bot);ctx.bezierCurveTo(cx+bW,top+totalH*.72,cx+mW*.86,top+totalH*.32,cx+mW,top+6);}else{ctx.moveTo(cx-mW,top+4);ctx.bezierCurveTo(cx-mW*.78,top+totalH*.2,cx-bW,top+totalH*.44,cx-bW,top+totalH*.56);ctx.bezierCurveTo(cx-bW*.88,top+totalH*.78,cx-fW*1.14,bot-4,cx-fW,bot);ctx.lineTo(cx+fW,bot);ctx.bezierCurveTo(cx+fW*1.14,bot-4,cx+bW*.88,top+totalH*.78,cx+bW,top+totalH*.56);ctx.bezierCurveTo(cx+bW,top+totalH*.44,cx+mW*.78,top+totalH*.2,cx+mW,top+4);}ctx.closePath();}
+  vesselPath();
+  const gloss=V.gl/100,gr=ctx.createLinearGradient(cx-bW,0,cx+bW,0);
+  gr.addColorStop(0,hA(S.gc,.52+gloss*.18));gr.addColorStop(.22,hA(S.gc,.76+gloss*.14));gr.addColorStop(.46,hA(S.gd,.92));gr.addColorStop(.62,hA(S.gc,.8));gr.addColorStop(1,hA(S.gc,.48+gloss*.18));
+  ctx.fillStyle=gr;ctx.fill();ctx.strokeStyle=hA(S.gc,.58);ctx.lineWidth=1;ctx.stroke();
+  if(gloss>.18){ctx.beginPath();ctx.moveTo(cx-mW*.52,top+5);ctx.bezierCurveTo(cx-mW*.44,top+totalH*.16,cx-bW*.52,top+totalH*.4,cx-bW*.46,top+totalH*.5);ctx.strokeStyle='rgba(255,248,235,'+gloss*.17+')';ctx.lineWidth=4;ctx.stroke();}
+  /* pattern clipped */
+  ctx.save();vesselPath();ctx.clip();drawPat(ctx,cx,top,bot,totalH,bW,mW);ctx.restore();
+  /* lip */
+  ctx.beginPath();ctx.ellipse(cx,top+4,mW,mW*.17,0,0,Math.PI*2);ctx.strokeStyle=hA(S.gc,.68);ctx.lineWidth=.8;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(cx,bot-1,fW,fW*.14,0,0,Math.PI*2);ctx.strokeStyle=hA(S.gd,.48);ctx.lineWidth=.7;ctx.stroke();
+  if(S.shape==='ewer'){ctx.beginPath();ctx.moveTo(cx+mW,top+totalH*.22);ctx.bezierCurveTo(cx+mW+20*sc,top+totalH*.12,cx+mW+28*sc,top+totalH*.06,cx+mW+18*sc,top);ctx.strokeStyle=hA(S.gc,.68);ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=hA(S.gd,.38);ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.moveTo(cx-mW,top+totalH*.16);ctx.bezierCurveTo(cx-mW-26*sc,top+totalH*.22,cx-mW-26*sc,top+totalH*.56,cx-mW,top+totalH*.66);ctx.strokeStyle=hA(S.gc,.58);ctx.lineWidth=5;ctx.stroke();}
+}
+
+function drawPat(ctx,cx,top,bot,totalH,bW,mW){
+  const dens=V.pd/100,isDark=S.gc==='#7aaa8e'||S.gc==='#2d5a7a'||S.gc==='#8a2b2b'||S.gc==='#8b5e3c';
+  const base=isDark?'255,240,200':'40,18,4';const alpha=.48+dens*.32;
+  const pa='rgba('+base+','+alpha+')',pa2='rgba('+base+','+(alpha*.6)+')';
+  const bodyTop=top+totalH*.08,bodyBot=bot-totalH*.06,bodyH=bodyBot-bodyTop,hw=bW*.72;
+  switch(S.pattern){
+    case'poem':{
+      /* brown calligraphy like real Changsha kiln */
+      const word=(S.word||'诗瓷共生').slice(0,7),poem=S.poem?S.poem.t.slice(0,7):'';
+      const fs=Math.max(10,Math.min(16,Math.round(bodyH/(word.length+1))));
+      ctx.font=fs+"px 'Ma Shan Zheng',cursive";ctx.textAlign='center';
+      /* brown ink with slight variation per char - like hand-written */
+      word.split('').forEach((ch,i)=>{
+        const ox=(Math.random()-.5)*2, oy=(Math.random()-.5)*1.5;
+        ctx.fillStyle='rgba(90,50,15,'+(0.6+Math.random()*0.25)+')';
+        ctx.fillText(ch,cx-hw*.32+ox,bodyTop+fs*.9+i*(fs+2)+oy);
+      });
+      if(poem){
+        ctx.font=(fs-2)+"px 'Ma Shan Zheng',cursive";
+        poem.split('').forEach((ch,i)=>{
+          ctx.fillStyle='rgba(90,50,15,'+(0.45+Math.random()*0.2)+')';
+          ctx.fillText(ch,cx+hw*.32+(Math.random()-.5)*1.5,bodyTop+fs*.9+i*(fs+1)+(Math.random()-.5));
+        });
+      }
+      break;}
+    case'cloud':{const rows=Math.round(2+dens*2),cols=2;const cellW=hw*2/cols,cellH=bodyH/rows;ctx.strokeStyle=pa;ctx.lineWidth=1.1;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const ox=cx-hw+cellW*(c+.5)+(r%2)*cellW*.5,oy=bodyTop+cellH*(r+.4),cr=Math.min(cellW,cellH)*.22;ctx.beginPath();ctx.arc(ox,oy,cr,Math.PI,0,false);ctx.stroke();ctx.beginPath();ctx.arc(ox-cr,oy,cr*.55,0,Math.PI,false);ctx.stroke();ctx.beginPath();ctx.arc(ox+cr,oy,cr*.55,0,Math.PI,false);ctx.stroke();}break;}
+    case'fish':{const rows=Math.round(1+dens*2.5);ctx.lineWidth=1.1;for(let i=0;i<rows;i++){const side=i%2===0?-1:1,fx=cx+side*hw*.3,fy=bodyTop+bodyH*(.15+i*(.7/rows)),fw=hw*.38,fh=hw*.14;ctx.beginPath();ctx.ellipse(fx,fy,fw,fh,side*.18,0,Math.PI*2);ctx.strokeStyle=pa;ctx.stroke();ctx.beginPath();ctx.arc(fx-side*fw*.55,fy-fh*.2,fh*.25,0,Math.PI*2);ctx.fillStyle=pa;ctx.fill();}break;}
+    case'lotus':{const count=Math.round(1+dens*1.8),cellH2=bodyH/count;for(let i=0;i<count;i++){const lx=cx+(i%2===0?-hw*.2:hw*.2),ly=bodyTop+cellH2*(i+.4),lr=Math.min(hw*.38,cellH2*.35);for(let p=0;p<8;p++){const angle=p/8*Math.PI*2;ctx.beginPath();ctx.moveTo(lx,ly);ctx.bezierCurveTo(lx+Math.cos(angle-.35)*lr*.55,ly+Math.sin(angle-.35)*lr*.55,lx+Math.cos(angle+.35)*lr*.55,ly+Math.sin(angle+.35)*lr*.55,lx+Math.cos(angle)*lr,ly+Math.sin(angle)*lr);ctx.strokeStyle=pa;ctx.lineWidth=1;ctx.stroke();}ctx.beginPath();ctx.arc(lx,ly,lr*.2,0,Math.PI*2);ctx.fillStyle=pa2;ctx.fill();}break;}
+    default:break;
+  }
+}
+function hA(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return 'rgba('+r+','+g+','+b+','+a+')';}
+
+/* ═══════ CALLIGRAPHY ═══════ */
+async function genCalli(){
+  var ghint=document.getElementById('gbtn').previousElementSibling;
+  if(ghint&&ghint.style)ghint.style.display='none';
+  if(!S.word){alert('请先完成采言');return;}
+  const btn=document.getElementById('gbtn');btn.disabled=true;
+  showLoad('AI 正在以褐彩书写');
+  try{
+    const poem=S.poem?S.poem.t:'';
+    const body=JSON.stringify({prompt:'用35字以内描述这两句话的情感如何跨越千年呼应。\n今人: '+S.word+'\n古诗: '+poem+'\n直接给描述。',max_tokens:120});
+    const res=await fetch('/.netlify/functions/claude',{method:'POST',headers:{'Content-Type':'application/json'},body:body});
+    if(!res.ok)throw new Error();
+    const d=await res.json();S.insight=d.text.trim();
+  }catch(e){S.insight='一言落笔成釉，千年相遇于瓷。';}
+  document.getElementById('ct').textContent=S.word;document.getElementById('ct').style.opacity='1';
+  document.getElementById('cu').textContent=S.poem?S.poem.t:'';
+  document.getElementById('calliInfo').textContent='「 '+S.insight+' 」';
+  document.getElementById('calliInfo').classList.add('show');
+  document.getElementById('toKiln').style.display='';
+  drawV();hideLoad();
+}
+
+/* ═══════ KILN ═══════ */
+let kPhase='idle',kRAF=null;
+function initKiln(){kPhase='idle';S.woodCount=0;S.fanCount=0;drawKilnIdle();document.getElementById('fbtn').disabled=false;document.getElementById('addWoodBtn').classList.remove('show');document.getElementById('fanBtn').classList.remove('show');document.getElementById('kstat').textContent='虚拟柴窑，等待你的瓷器入窑';}
+function drawKilnIdle(){const cv=document.getElementById('kc'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#0e0700';ctx.fillRect(0,H-30,W,30);const kx=80,ky=55,kw=620;ctx.beginPath();ctx.moveTo(kx,H-30);ctx.lineTo(kx,ky+75);ctx.bezierCurveTo(kx,ky-18,kx+kw,ky-18,kx+kw,ky+75);ctx.lineTo(kx+kw,H-30);ctx.closePath();ctx.fillStyle='#1c0f05';ctx.fill();ctx.strokeStyle='rgba(200,168,130,.18)';ctx.lineWidth=1;ctx.stroke();ctx.strokeStyle='rgba(200,168,130,.06)';ctx.lineWidth=.5;for(let row=0;row<10;row++){const y=ky+75+row*21;if(y>H-30)break;for(let col=0;col<15;col++)ctx.strokeRect(kx+col*42+(row%2)*21,y,42,21);}const dx=W/2-75,dy=ky+88,dw=150,dh=165;ctx.beginPath();ctx.moveTo(dx,dy+dh);ctx.lineTo(dx,dy+28);ctx.bezierCurveTo(dx,dy-12,dx+dw,dy-12,dx+dw,dy+28);ctx.lineTo(dx+dw,dy+dh);ctx.closePath();ctx.fillStyle='#080503';ctx.fill();ctx.strokeStyle='rgba(200,168,130,.22)';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='rgba(200,168,130,.2)';ctx.font="16px 'Noto Sans SC',sans-serif";ctx.textAlign='center';ctx.fillText('窑  门',dx+dw/2,dy+dh/2+5);[[kx+100,ky-28],[kx+kw-100,ky-28]].forEach(([cx2,cy])=>{ctx.fillStyle='#1a0d05';ctx.fillRect(cx2-13,cy,26,65);ctx.strokeStyle='rgba(200,168,130,.18)';ctx.strokeRect(cx2-13,cy,26,65);});const logY=H-28;[[kx+140,logY],[kx+180,logY-4],[kx+kw-140,logY],[kx+kw-180,logY-3]].forEach(([lx,ly])=>{ctx.fillStyle='#3d2010';ctx.beginPath();ctx.ellipse(lx,ly,14,5,-.1,0,Math.PI*2);ctx.fill();});}
+
+function addWood(){
+  S.woodCount++;sndWood();
+  document.getElementById('kstat').textContent='🔥 添柴 +'+S.woodCount+' | 火焰升腾，窑温上升！';
+  /* flash effect on canvas */
+  const cv=document.getElementById('kc'),ctx=cv.getContext('2d');
+  ctx.save();ctx.globalAlpha=0.3;ctx.fillStyle='rgba(255,140,0,0.4)';ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
+  /* draw falling log */
+  const W=cv.width,H=cv.height;
+  let ly=-20,lx=W/2-40+Math.random()*80;
+  function dropLog(){
+    ly+=6;
+    ctx.save();ctx.fillStyle='#5c3018';ctx.beginPath();ctx.ellipse(lx,ly,18,7,0.2,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(200,168,130,.4)';ctx.lineWidth=0.8;ctx.stroke();ctx.restore();
+    if(ly<H-40)requestAnimationFrame(dropLog);
+  }
+  dropLog();
+}
+function fanFire(){
+  S.fanCount++;sndFan();
+  document.getElementById('kstat').textContent='💨 扇风 +'+S.fanCount+' | 火焰摇曳，氧气充足！';
+  /* wind lines sweep across canvas */
+  const cv=document.getElementById('kc'),ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  let frame=0;
+  function windLines(){
+    ctx.save();ctx.strokeStyle='rgba(255,220,150,0.15)';ctx.lineWidth=1.5;ctx.lineCap='round';
+    for(let i=0;i<8;i++){
+      const y=H*0.3+Math.random()*H*0.5;
+      const x=frame*12+i*40;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+30,y-10,x+60,y+10,x+90,y);ctx.stroke();
+    }
+    ctx.restore();frame++;
+    if(frame<15)requestAnimationFrame(windLines);
+  }
+  windLines();
+}
+
+function startFire(){
+  if(kPhase==='firing')return;kPhase='firing';
+  /* hide hint */
+  var fhint=document.getElementById('fbtn').previousElementSibling;
+  if(fhint&&fhint.style)fhint.style.display='none';
+  document.getElementById('fbtn').disabled=true;
+  document.getElementById('addWoodBtn').classList.add('show');
+  document.getElementById('fanBtn').classList.add('show');
+  sndDoor();setTimeout(()=>sndCrackle(8),600);
+  const cv=document.getElementById('kc'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const statEl=document.getElementById('kstat');
+  const msgs=[[0,'窑门缓缓开启……请帮忙添柴和扇风'],[80,'窑温三百度 · 陶土开始收缩排气'],[160,'窑温五百度 · 胎体由灰变微红'],[260,'窑温七百度 · 釉药开始软化流淌'],[380,'窑温九百度 · 你的文字在釉下若隐若现'],[500,'千度高温 · 两句诗在釉里悄然交融'],[620,'窑火渐息 · 釉面结晶 · 不要急，让它慢慢冷却'],[740,'温度缓缓下降 · 瓷器由红转白'],[850,'冷却完成 · 准备开窑'],[920,'开窑——千年之诗，此刻永恒']];
+  let t=0;
+  function anim(){
+    t++;const boost=1+(S.woodCount*.04+S.fanCount*.03);
+    const progress=Math.min(t*boost/960,1);
+    const intensity=progress<0.85?Math.min(t*boost/350,1):Math.max(0,(1-progress)/.15);
+    ctx.clearRect(0,0,W,H);
+
+    /* ── sky/atmosphere heat glow ── */
+    if(intensity>0){
+      const bg=ctx.createRadialGradient(W/2,H,10,W/2,H*.3,H*.8);
+      bg.addColorStop(0,'rgba(200,60,0,'+(intensity*.45)+')');
+      bg.addColorStop(.4,'rgba(120,30,0,'+(intensity*.2)+')');
+      bg.addColorStop(1,'transparent');
+      ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+      /* heat shimmer at top */
+      for(let s=0;s<Math.round(intensity*8);s++){
+        const sx=W*.2+Math.random()*W*.6;
+        const sy=Math.random()*H*.25;
+        ctx.beginPath();ctx.arc(sx+Math.sin(t*.06+s)*4,sy,2+Math.random()*3,0,Math.PI*2);
+        ctx.fillStyle='rgba(255,180,80,'+(intensity*.08)+')';ctx.fill();
+      }
+    }
+
+    drawKilnIdle();
+
+    /* ── FIRE inside door opening ── */
+    const dx=W/2-75,dy=55+88,dw=150,dh=165;
+    if(intensity>0){
+      /* deep fire glow */
+      const dg=ctx.createRadialGradient(dx+dw/2,dy+dh/2,4,dx+dw/2,dy+dh/2,95);
+      dg.addColorStop(0,'rgba(255,'+(Math.round(90+intensity*110))+',0,'+(intensity*.9)+')');
+      dg.addColorStop(.4,'rgba(220,50,0,'+(intensity*.5)+')');
+      dg.addColorStop(.7,'rgba(150,25,0,'+(intensity*.2)+')');
+      dg.addColorStop(1,'transparent');
+      ctx.fillStyle=dg;ctx.fillRect(dx,dy,dw,dh);
+
+      /* fire particles - larger, more organic */
+      for(let fi=0;fi<Math.round(intensity*40);fi++){
+        const fx=dx+15+Math.random()*120;
+        const baseY=dy+dh;
+        const fy=baseY-Math.random()*intensity*dh;
+        const fr=2+Math.random()*6;
+        const fLife=(baseY-fy)/dh;
+        const r=255,g2=Math.round(50+fLife*180),b=0;
+        ctx.beginPath();ctx.arc(fx,fy,fr*(1-fLife*.4),0,Math.PI*2);
+        ctx.fillStyle='rgba('+r+','+g2+','+b+','+(.4+fLife*.5)*intensity+')';
+        ctx.fill();
+      }
+
+      /* rising sparks */
+      for(let sp=0;sp<Math.round(intensity*12);sp++){
+        const sx=dx+20+Math.random()*110;
+        const sparkT=(t*2+sp*37)%180;
+        const sy=dy+dh-sparkT*1.2;
+        if(sy<dy-20)continue;
+        ctx.beginPath();ctx.arc(sx+Math.sin(sparkT*.08)*8,sy,1+Math.random(),0,Math.PI*2);
+        ctx.fillStyle='rgba(255,240,80,'+(Math.max(0,1-sparkT/180)*intensity*.7)+')';
+        ctx.fill();
+      }
+
+      /* ember glow on kiln walls */
+      [[80,140],[W-160,140]].forEach(([wx,wy])=>{
+        const wg=ctx.createRadialGradient(wx+40,wy+60,5,wx+40,wy+60,100);
+        wg.addColorStop(0,'rgba(220,70,0,'+(intensity*.18)+')');
+        wg.addColorStop(1,'transparent');
+        ctx.fillStyle=wg;ctx.fillRect(wx,wy,80,140);
+      });
+      /* glowing embers on ground */
+      for(let ei=0;ei<Math.round(intensity*20);ei++){
+        const ex=120+Math.random()*540;
+        const ey=H-28-Math.random()*8;
+        const er=1.5+Math.random()*2.5;
+        ctx.beginPath();ctx.arc(ex,ey,er,0,Math.PI*2);
+        const eb=Math.random();
+        ctx.fillStyle='rgba(255,'+(Math.round(80+eb*120))+',0,'+(intensity*(.3+eb*.4))+')';
+        ctx.fill();
+      }
+      /* flame tongue licking upward from door */
+      for(let fl=0;fl<Math.round(intensity*5);fl++){
+        const fx=dx+30+Math.random()*90;
+        const fh2=20+Math.random()*intensity*60;
+        ctx.beginPath();
+        ctx.moveTo(fx,dy+dh);
+        ctx.bezierCurveTo(fx-8+Math.sin(t*.1+fl)*6,dy+dh-fh2*.4,
+          fx+8+Math.sin(t*.08+fl*2)*6,dy+dh-fh2*.7,
+          fx+Math.sin(t*.12+fl)*4,dy+dh-fh2);
+        ctx.strokeStyle='rgba(255,'+(Math.round(120+Math.random()*80))+',0,'+(intensity*.35)+')';
+        ctx.lineWidth=3+Math.random()*4;ctx.lineCap='round';ctx.stroke();
+      }
+    }
+
+    /* ── chimney smoke - thicker when firing ── */
+    if(intensity>0){
+      [140+80,620-100+80].forEach(cx2=>{
+        for(let s=0;s<8;s++){
+          const pct=((t*.5+s*20)%120)/120;
+          const sy=55-28-pct*90;
+          const sx=cx2+Math.sin(t*.03+s*1.5)*10;
+          const pr=10+s*4+intensity*8;
+          ctx.beginPath();ctx.arc(sx,sy,pr,0,Math.PI*2);
+          ctx.fillStyle='rgba(60,45,30,'+((.2-pct*.15)*intensity)+')';ctx.fill();
+        }
+      });
+    }
+
+    /* ── vessel in kiln ── */
+    if(intensity>0.05){
+      const vx=dx+dw/2,vy=dy+dh-55;
+      const vr=Math.round(80+intensity*170),vg2=Math.round(intensity*90),vb=Math.round(intensity*10);
+      ctx.save();
+      ctx.beginPath();ctx.moveTo(vx-22,vy-55);
+      ctx.bezierCurveTo(vx-20,vy-35,vx-26,vy-18,vx-26,vy-6);
+      ctx.bezierCurveTo(vx-26,vy+4,vx-16,vy+12,vx,vy+12);
+      ctx.bezierCurveTo(vx+16,vy+12,vx+26,vy+4,vx+26,vy-6);
+      ctx.bezierCurveTo(vx+26,vy-18,vx+20,vy-35,vx+22,vy-55);ctx.closePath();
+      ctx.fillStyle='rgba('+vr+','+vg2+','+vb+',.9)';ctx.fill();
+      ctx.strokeStyle='rgba(255,'+(Math.round(170+progress*60))+',0,.6)';ctx.lineWidth=1.2;ctx.stroke();
+      /* vessel halo */
+      const vh=ctx.createRadialGradient(vx,vy-22,3,vx,vy-22,42);
+      vh.addColorStop(0,'rgba(255,'+(Math.round(140+progress*90))+',0,'+(progress*.7)+')');
+      vh.addColorStop(1,'transparent');
+      ctx.fillStyle=vh;ctx.fillRect(vx-50,vy-70,100,95);
+      /* poem on vessel */
+      if(progress>.35&&S.poem){
+        const ca=Math.min((progress-.35)/.4,1)*.85;
+        ctx.fillStyle='rgba(255,245,200,'+ca+')';
+        ctx.font='9px serif';ctx.textAlign='center';
+        S.poem.t.split('').slice(0,6).forEach((ch,ci)=>{
+          ctx.fillText(ch,vx+Math.sin(t*.04+ci)*1.5,vy-48+ci*11);
+        });
+      }
+      ctx.restore();
+    }
+
+    /* ── status messages ── */
+    for(const[tick,msg]of msgs){if(t===tick)statEl.textContent=msg;}
+
+    /* ── trigger sounds at intervals ── */
+    if(t===20)sndDoor();
+    if(t===40)sndCrackle(18);
+    if(t===200)sndCrackle(14);
+    if(t===400)sndCrackle(12);
+    if(t===600){
+      /* glazing sizzle */
+      if(!S.muted){
+        const a2=ac(),g2=a2.createGain();g2.gain.value=.3;g2.connect(a2.destination);
+        const len=Math.floor(a2.sampleRate*2);
+        const buf=a2.createBuffer(1,len,a2.sampleRate);const d=buf.getChannelData(0);
+        for(let i=0;i<len;i++){const tt=i/a2.sampleRate;d[i]=(Math.random()*2-1)*.1*Math.exp(-tt*.6);}
+        const src=a2.createBufferSource();src.buffer=buf;
+        const hp=a2.createBiquadFilter();hp.type='highpass';hp.frequency.value=3000;
+        src.connect(hp);hp.connect(g2);src.start();
+      }
+    }
+
+    if(t<Math.round(960/boost)){kRAF=requestAnimationFrame(anim);}
+    else{
+      kPhase='done';sndComplete();
+      document.getElementById('addWoodBtn').classList.remove('show');
+      document.getElementById('fanBtn').classList.remove('show');
+      /* 窑变 by 阿土 */
+      const yb=YAOBIAN[Math.floor(Math.random()*YAOBIAN.length)];
+      S.yaobian=yb;
+      statEl.innerHTML='<div style="margin-bottom:8px">🔥 烧制完成</div><div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:10px"><span style="width:28px;height:28px;border-radius:50%;background:rgba(139,94,60,.25);display:flex;align-items:center;justify-content:center;font-size:14px">🧑‍🏭</span><span style="font-size:.72rem;color:#f0a830;letter-spacing:.2em">阿土说：</span></div><div style="font-family:Noto Serif SC,STSong,serif;font-size:.88rem;color:#e8d5b8;line-height:2;max-width:500px;margin:0 auto">' + getYaobianSpeech(yb) + '</div>';
+      setTimeout(()=>goPage(7),5000);showArtifact();
+    }
+  }
+  anim();
+}
+
+/* ═══════ ARTIFACT ═══════ */
+const YAOBIAN=[
+  {name:'冰裂纹',desc:'釉面细密的开片纹路，如同冬日冰面。这是温度骤变的痕迹——看似裂痕，实则是瓷器在窑火中深呼吸的证据。不完美的纹路，反而成了最美的装饰。',effect:'crackle'},
+  {name:'窑变流釉',desc:'釉料在高温中不受控地流淌，形成天然的抽象画。每一道流痕都是窑火的即兴创作——你无法预设，只能接受，而接受本身就是一种释然。',effect:'flow'},
+  {name:'缩釉痕',desc:'这处缩釉，像是瓷器自己留下的呼吸痕迹。釉面微微收缩，露出胎体的质朴本色——不完美，才是手作的证明。',effect:'shrink'},
+  {name:'气泡釉',desc:'釉层里细密的气泡，是高温中挥发物留下的星空。每一颗气泡都是一个被封存的瞬间——就像记忆，不需要完美，只需要真实。',effect:'bubble'},
+  {name:'窑变虹彩',desc:'光线角度不同，釉面呈现微妙的彩虹色泽。这是釉层厚薄不均造成的光学魔术——最美的效果，往往来自最不经意的时刻。',effect:'rainbow'},
+  {name:'完美出窑',desc:'这一次，窑火温柔以待。釉色均匀，器型端正，诗文清晰。千窑万窑，难得一件如此通透。但请记住——完美和不完美，都是窑火的礼物。',effect:'perfect'},
+];
+
+function applyYaobian(){
+  const yb=YAOBIAN[Math.floor(Math.random()*YAOBIAN.length)];
+  S.yaobian=yb;
+  document.getElementById('ybName').textContent=yb.name;
+  document.getElementById('ybDesc').textContent=yb.desc;
+  document.getElementById('ybCard').classList.add('show');
+}
+
+function getYaobianSpeech(yb){
+  const speeches={
+    'crackle':'嘿，你看这冰裂纹！别怕，这是窑火在釉上画的画。有裂纹的瓷器，反而最有灵气。',
+    'flow':'哎呀，釉流了！不过你看——这流淌的痕迹，比我用笔画的还美。窑火比我更会创作。',
+    'shrink':'这里缩了一小块釉。我师父说，这是瓷器在呼吸。你看，它也会紧张，和你一样。',
+    'bubble':'看这些小气泡！每一颗都是窑火留下的小秘密。完美的瓷器千篇一律，有故事的才独一无二。',
+    'rainbow':'这窑变出虹彩了！我烧了二十年瓷，也没见过几回。这是窑火送你的礼物。',
+    'perfect':'这一窑……竟然完美出来了。不过说实话，我反倒更喜欢有点小意外的那些。不完美才有意思嘛。',
+  };
+  return speeches[yb.effect]||speeches['perfect'];
+}
+
+function showArtifact(){
+  document.getElementById('arWord').textContent=S.word||'';
+  const ei=EMO[S.emotion];document.getElementById('arEmo').textContent=ei?ei.l:'思念';
+  const pFullText=S.poem?S.poem.t:'';
+  document.getElementById('arPoem').textContent=pFullText;
+  /* ensure full poem visible */
+  document.getElementById('arPoem').style.wordBreak='break-all';
+  document.getElementById('arPoem').style.lineHeight='1.8';
+  const shNames={ewer:'执壶',bowl:'碗盏',jar:'罐坛',vase:'花瓶',cup:'酒杯'};
+  const ptNames={poem:'诗文纹',cloud:'云纹',fish:'鱼纹',lotus:'莲纹',none:'素面'};
+  document.getElementById('arVessel').textContent=S.gn+'·'+(shNames[S.shape]||'执壶')+'·'+(ptNames[S.pattern]||'诗文纹');
+  document.getElementById('arInterp').textContent=S.poem?S.poem.i:'';
+  document.getElementById('arModern').textContent='今日寄寓：'+(S.poem?S.poem.m:'');
+  /* fill yaobian card if exists */
+  if(S.yaobian){
+    document.getElementById('ybName').textContent=S.yaobian.name;
+    document.getElementById('ybDesc').textContent=S.yaobian.desc;
+    document.getElementById('ybCard').classList.add('show');
+  }
+  const certId='CSK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  document.getElementById('arCertId').textContent=certId;
+  /* draw artifact canvas */
+  drawArtifactCanvas();
+}
+
+function drawArtifactCanvas(){
+  const cv=document.getElementById('artCanvas'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0c0704';ctx.fillRect(0,0,W,H);
+  /* glow */
+  const g1=ctx.createRadialGradient(W/2,350,20,W/2,350,400);
+  g1.addColorStop(0,'rgba(180,140,90,.06)');g1.addColorStop(1,'transparent');
+  ctx.fillStyle=g1;ctx.fillRect(0,0,W,H);
+  /* frame */
+  ctx.strokeStyle='rgba(212,184,150,.12)';ctx.lineWidth=2;ctx.strokeRect(28,28,W-56,H-56);
+  /* title */
+  ctx.textAlign='center';
+  ctx.font='bold 42px serif';ctx.fillStyle='rgba(212,184,150,.92)';
+  ctx.fillText('诗 瓷 数 字 藏 品',W/2,88);
+  const gd2=ctx.createLinearGradient(W/2-90,0,W/2+90,0);
+  gd2.addColorStop(0,'transparent');gd2.addColorStop(.5,'rgba(240,168,48,.55)');gd2.addColorStop(1,'transparent');
+  ctx.fillStyle=gd2;ctx.fillRect(W/2-90,106,180,1.5);
+  /* ── VESSEL directly drawn at high res ── */
+  const vW=420,vH=480,vLeft=(W-vW)/2,vTop=130;
+  ctx.save();
+  const cx2=vLeft+vW/2,sc3=vH/130;
+  const totalH3=V.h*sc3,top3=(vH-totalH3)/2+vTop,bot3=top3+totalH3;
+  let mW3,bW3,fW3;
+  switch(S.shape){
+    case'bowl':mW3=V.m*sc3*.9;bW3=V.b*sc3*.82;fW3=V.f*sc3*.38;break;
+    case'jar':mW3=V.m*sc3*.48;bW3=V.b*sc3*.88;fW3=V.f*sc3*.56;break;
+    case'vase':mW3=V.m*sc3*.38;bW3=V.b*sc3*.72;fW3=V.f*sc3*.36;break;
+    case'cup':mW3=V.m*sc3*.62;bW3=V.b*sc3*.48;fW3=V.f*sc3*.33;break;
+    default:mW3=V.m*sc3*.54;bW3=V.b*sc3*.76;fW3=V.f*sc3*.44;
+  }
+  function vp3(){
+    ctx.beginPath();
+    if(S.shape==='bowl'){
+      ctx.moveTo(cx2-mW3,top3+6);ctx.bezierCurveTo(cx2-mW3*.86,top3+totalH3*.32,cx2-bW3,top3+totalH3*.72,cx2-fW3,bot3);
+      ctx.lineTo(cx2+fW3,bot3);ctx.bezierCurveTo(cx2+bW3,top3+totalH3*.72,cx2+mW3*.86,top3+totalH3*.32,cx2+mW3,top3+6);
+    }else{
+      ctx.moveTo(cx2-mW3,top3+4);ctx.bezierCurveTo(cx2-mW3*.78,top3+totalH3*.2,cx2-bW3,top3+totalH3*.44,cx2-bW3,top3+totalH3*.56);
+      ctx.bezierCurveTo(cx2-bW3*.88,top3+totalH3*.78,cx2-fW3*1.14,bot3-4,cx2-fW3,bot3);
+      ctx.lineTo(cx2+fW3,bot3);ctx.bezierCurveTo(cx2+fW3*1.14,bot3-4,cx2+bW3*.88,top3+totalH3*.78,cx2+bW3,top3+totalH3*.56);
+      ctx.bezierCurveTo(cx2+bW3,top3+totalH3*.44,cx2+mW3*.78,top3+totalH3*.2,cx2+mW3,top3+4);
+    }
+    ctx.closePath();
+  }
+  vp3();
+  const gloss3=V.gl/100,gr3=ctx.createLinearGradient(cx2-bW3,0,cx2+bW3,0);
+  gr3.addColorStop(0,hA(S.gc,.52+gloss3*.18));gr3.addColorStop(.22,hA(S.gc,.76+gloss3*.14));
+  gr3.addColorStop(.46,hA(S.gd,.92));gr3.addColorStop(.62,hA(S.gc,.8));gr3.addColorStop(1,hA(S.gc,.48+gloss3*.18));
+  ctx.fillStyle=gr3;ctx.fill();ctx.strokeStyle=hA(S.gc,.58);ctx.lineWidth=1.5;ctx.stroke();
+  if(gloss3>.18){ctx.beginPath();ctx.moveTo(cx2-mW3*.52,top3+5);ctx.bezierCurveTo(cx2-mW3*.44,top3+totalH3*.16,cx2-bW3*.52,top3+totalH3*.4,cx2-bW3*.46,top3+totalH3*.5);ctx.strokeStyle='rgba(255,248,235,'+(gloss3*.2)+')';ctx.lineWidth=5;ctx.stroke();}
+  ctx.save();vp3();ctx.clip();drawPat(ctx,cx2,top3,bot3,totalH3,bW3,mW3);
+  for(let ti=0;ti<35;ti++){ctx.beginPath();ctx.arc(cx2-bW3+Math.random()*bW3*2,top3+Math.random()*totalH3,1+Math.random()*3,0,Math.PI*2);ctx.fillStyle='rgba(120,80,30,'+(0.06+Math.random()*0.08)+')';ctx.fill();}
+  ctx.restore();
+  ctx.beginPath();ctx.ellipse(cx2,top3+4,mW3,mW3*.17,0,0,Math.PI*2);ctx.strokeStyle=hA(S.gc,.68);ctx.lineWidth=1.2;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(cx2,bot3-1,fW3,fW3*.14,0,0,Math.PI*2);ctx.strokeStyle=hA(S.gd,.48);ctx.lineWidth=1;ctx.stroke();
+  if(S.shape==='ewer'){ctx.beginPath();ctx.moveTo(cx2+mW3,top3+totalH3*.22);ctx.bezierCurveTo(cx2+mW3+20*sc3,top3+totalH3*.12,cx2+mW3+28*sc3,top3+totalH3*.06,cx2+mW3+18*sc3,top3);ctx.strokeStyle=hA(S.gc,.68);ctx.lineWidth=8;ctx.stroke();ctx.beginPath();ctx.moveTo(cx2-mW3,top3+totalH3*.16);ctx.bezierCurveTo(cx2-mW3-26*sc3,top3+totalH3*.22,cx2-mW3-26*sc3,top3+totalH3*.56,cx2-mW3,top3+totalH3*.66);ctx.strokeStyle=hA(S.gc,.58);ctx.lineWidth=7;ctx.stroke();}
+  ctx.restore();
+
+  /* ── TEXT SECTION ── */
+  ctx.textAlign='left';
+  var yy=vTop+vH+40;
+  const lx=65,rx=W-65;
+  /* user word */
+  ctx.font='14px sans-serif';ctx.fillStyle='rgba(212,184,150,.48)';ctx.fillText('今人之言',lx,yy);
+  yy+=8;ctx.font='36px serif';ctx.fillStyle='rgba(240,224,200,.95)';ctx.fillText(S.word||'',lx,yy+36);
+  yy+=56;
+  /* poem - FULL display, split by ALL punctuation */
+  ctx.font='14px sans-serif';ctx.fillStyle='rgba(212,184,150,.48)';ctx.fillText('千年回声',lx,yy);
+  yy+=10;ctx.font='26px serif';ctx.fillStyle='rgba(240,224,200,.88)';
+  var poem=S.poem?S.poem.t:'';
+  if(poem){
+    var seg='';
+    for(var pi=0;pi<poem.length;pi++){
+      seg+=poem[pi];
+      if('，。！？、；：'.indexOf(poem[pi])>=0){
+        yy+=34;ctx.fillText(seg,lx,yy);seg='';
+      }
+    }
+    if(seg){yy+=34;ctx.fillText(seg,lx,yy);}
+  }
+  yy+=30;
+  /* emotion + vessel */
+  ctx.font='15px sans-serif';ctx.fillStyle='rgba(212,184,150,.48)';
+  ctx.fillText('情绪:  '+(EMO[S.emotion]?EMO[S.emotion].l:''),lx,yy);
+  ctx.fillText('器型:  '+S.gn,W/2,yy);
+  yy+=25;
+  ctx.beginPath();ctx.moveTo(lx,yy);ctx.lineTo(rx,yy);ctx.strokeStyle='rgba(122,170,142,.25)';ctx.lineWidth=.7;ctx.stroke();
+  yy+=30;
+  /* insight */
+  ctx.font='13px sans-serif';ctx.fillStyle='rgba(122,170,142,.6)';ctx.fillText('诗意解读',lx,yy);
+  yy+=8;ctx.font='19px serif';ctx.fillStyle='rgba(212,184,150,.72)';
+  var insight=S.poem?S.poem.i:'';
+  var iLine='';
+  for(var ii=0;ii<insight.length;ii++){iLine+=insight[ii];if(ctx.measureText(iLine).width>W-140){yy+=28;ctx.fillText(iLine,lx,yy);iLine='';}}
+  if(iLine){yy+=28;ctx.fillText(iLine,lx,yy);}
+  yy+=20;
+  /* modern */
+  ctx.font='17px serif';ctx.fillStyle='rgba(212,184,150,.55)';
+  var modern='今日寄寓: '+(S.poem?S.poem.m:'');
+  var mLine='';
+  for(var mi=0;mi<modern.length;mi++){mLine+=modern[mi];if(ctx.measureText(mLine).width>W-140){yy+=26;ctx.fillText(mLine,lx,yy);mLine='';}}
+  if(mLine){yy+=26;ctx.fillText(mLine,lx,yy);}
+  /* cert - position from bottom */
+  var cy2=Math.max(yy+80,H-120);
+  ctx.beginPath();ctx.moveTo(lx,cy2-25);ctx.lineTo(rx,cy2-25);ctx.strokeStyle='rgba(212,184,150,.1)';ctx.lineWidth=.5;ctx.stroke();
+  ctx.textAlign='center';
+  ctx.font='26px serif';ctx.fillStyle='rgba(201,162,39,.72)';ctx.fillText('诗 瓷 守 护 者',W/2,cy2+8);
+  ctx.font='13px sans-serif';ctx.fillStyle='rgba(212,184,150,.4)';ctx.fillText('此瓷承载今人心声  与千年前无名诗人共处一釉',W/2,cy2+38);
+  ctx.font='12px monospace';ctx.fillStyle='rgba(212,184,150,.3)';ctx.fillText(document.getElementById('arCertId').textContent||'',W/2,cy2+62);
+}
+
+function wrapTextLeft(ctx,text,x,y,maxW,lineH){
+  let line='';
+  for(let i=0;i<text.length;i++){
+    line+=text[i];
+    if(ctx.measureText(line).width>maxW){ctx.fillText(line,x,y);y+=lineH;line='';}
+  }
+  if(line)ctx.fillText(line,x,y);
+}
+
+/* see wrapTextLeft above */
+
+function saveAsPNG(){
+  drawArtifactCanvas();
+  const cv=document.getElementById('artCanvas');
+  const link=document.createElement('a');
+  link.download='诗瓷藏品_'+Date.now()+'.png';
+  link.href=cv.toDataURL('image/png');
+  link.click();
+}
+
+/* ═══════ HELPERS ═══════ */
+function showLoad(msg){document.getElementById('lovTxt').textContent=msg;document.getElementById('lov').classList.add('show');}
+function hideLoad(){document.getElementById('lov').classList.remove('show');}
+
+/* Time-aware greeting */
+(function(){
+  const h=new Date().getHours();
+  const greetings={
+    morning:'清晨好，宜静心听古人低语',
+    noon:'午后时光，让心慢下来',
+    afternoon:'此刻的光线正好，适合写一句心里话',
+    evening:'夜深了，正是与千年前的人对话的时刻',
+  };
+  let g=greetings.afternoon;
+  if(h<6)g=greetings.evening;
+  else if(h<11)g=greetings.morning;
+  else if(h<14)g=greetings.noon;
+  else if(h<18)g=greetings.afternoon;
+  else g=greetings.evening;
+  const el=document.getElementById('timeGreet');
+  if(el)el.textContent=g;
+})();
+
+/* Mood picker */
+function pickMood(el){
+  document.querySelectorAll('.mood-orb').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  S.initialMood=el.dataset.mood;
+  var mh=document.getElementById('moodHint');if(mh)mh.style.opacity='0';
+}
+
+/* Intro gold particles */
+(function(){
+  const cv=document.getElementById('introParticles');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  const particles=[];
+  for(let i=0;i<55;i++){
+    particles.push({
+      x:Math.random()*cv.width,y:Math.random()*cv.height,
+      vx:(Math.random()-.5)*.3,vy:-0.3-Math.random()*.4,
+      r:1.5+Math.random()*3,a:.15+Math.random()*.2,
+      life:Math.random()*400,
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    /* elaborate Changsha kiln silhouette */
+    const W2=cv.width,bh=cv.height;
+    ctx.save();
+    /* ground line */
+    ctx.globalAlpha=0.04;
+    ctx.fillStyle='#7a6040';
+    ctx.fillRect(0,bh*.88,W2,bh*.12);
+    /* main kiln body - dragon kiln (龙窑) shape climbing uphill */
+    ctx.globalAlpha=0.045;
+    ctx.beginPath();
+    ctx.moveTo(W2*.08,bh*.88);
+    ctx.lineTo(W2*.08,bh*.76);
+    ctx.bezierCurveTo(W2*.08,bh*.68,W2*.2,bh*.65,W2*.28,bh*.62);
+    ctx.lineTo(W2*.65,bh*.52);
+    ctx.bezierCurveTo(W2*.72,bh*.49,W2*.78,bh*.48,W2*.82,bh*.5);
+    ctx.lineTo(W2*.82,bh*.88);ctx.closePath();
+    ctx.fillStyle='#6a5035';ctx.fill();
+    /* kiln roof - curved */
+    ctx.beginPath();
+    ctx.moveTo(W2*.06,bh*.76);
+    ctx.bezierCurveTo(W2*.06,bh*.64,W2*.2,bh*.58,W2*.28,bh*.55);
+    ctx.lineTo(W2*.65,bh*.44);
+    ctx.bezierCurveTo(W2*.74,bh*.41,W2*.82,bh*.4,W2*.85,bh*.43);
+    ctx.lineTo(W2*.85,bh*.5);
+    ctx.bezierCurveTo(W2*.78,bh*.48,W2*.72,bh*.49,W2*.65,bh*.52);
+    ctx.lineTo(W2*.28,bh*.62);
+    ctx.bezierCurveTo(W2*.2,bh*.65,W2*.08,bh*.68,W2*.08,bh*.76);
+    ctx.closePath();
+    ctx.fillStyle='#5a4025';ctx.fill();
+    /* brick lines on kiln */
+    ctx.globalAlpha=0.02;ctx.strokeStyle='#8a7050';ctx.lineWidth=0.5;
+    for(var br=0;br<12;br++){
+      var by=bh*.62+br*bh*.022;
+      ctx.beginPath();ctx.moveTo(W2*.1,by+br*1.5);ctx.lineTo(W2*.8,by-bh*.08);ctx.stroke();
+    }
+    /* fire door (窑门) - arch at bottom */
+    ctx.globalAlpha=0.06;
+    ctx.beginPath();
+    var dx=W2*.15,dyw=bh*.88,dw2=50,ddh=55;
+    ctx.moveTo(dx,dyw);ctx.lineTo(dx,dyw-ddh+15);
+    ctx.bezierCurveTo(dx,dyw-ddh-5,dx+dw2,dyw-ddh-5,dx+dw2,dyw-ddh+15);
+    ctx.lineTo(dx+dw2,dyw);ctx.closePath();
+    ctx.fillStyle='#3a1a05';ctx.fill();
+    /* fire glow from door */
+    ctx.globalAlpha=0.04;
+    var fg=ctx.createRadialGradient(dx+dw2/2,dyw-ddh/2,3,dx+dw2/2,dyw-ddh/2,40);
+    fg.addColorStop(0,'rgba(255,140,40,.8)');fg.addColorStop(1,'transparent');
+    ctx.fillStyle=fg;ctx.fillRect(dx-10,dyw-ddh-10,dw2+20,ddh+10);
+    /* tall chimney at the top end */
+    ctx.globalAlpha=0.05;ctx.fillStyle='#5a4030';
+    ctx.fillRect(W2*.8,bh*.28,22,bh*.22);
+    ctx.fillRect(W2*.78,bh*.27,28,8);
+    /* smoke wisps from chimney */
+    ctx.globalAlpha=0.025;ctx.fillStyle='#8a7a6a';
+    for(var si=0;si<5;si++){
+      var sx2=W2*.81+Math.sin(Date.now()*.0003+si*1.5)*12;
+      var sy2=bh*.22-si*bh*.04;
+      ctx.beginPath();ctx.arc(sx2,sy2,6+si*4,0,Math.PI*2);ctx.fill();
+    }
+    /* small vessels near kiln */
+    ctx.globalAlpha=0.035;ctx.fillStyle='#8a7050';
+    /* pot 1 */
+    ctx.beginPath();ctx.ellipse(W2*.42,bh*.86,12,16,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(W2*.42,bh*.87-16,8,3,0,0,Math.PI*2);ctx.stroke();
+    /* pot 2 */
+    ctx.beginPath();ctx.ellipse(W2*.52,bh*.87,8,12,0,0,Math.PI*2);ctx.fill();
+    /* pot 3 - bowl */
+    ctx.beginPath();ctx.ellipse(W2*.48,bh*.88,14,4,-0.1,0,Math.PI*2);ctx.fill();
+    /* floating characters very faint */
+    ctx.globalAlpha=0.025;
+    ctx.font='22px serif';ctx.fillStyle='#8a6a3e';ctx.textAlign='center';
+    ctx.fillText('瓷',W2*.06,bh*.35);
+    ctx.fillText('诗',W2*.95,bh*.25);
+    ctx.fillText('窑',W2*.93,bh*.55);
+    ctx.fillText('火',W2*.04,bh*.6);
+    ctx.textAlign='start';
+    ctx.restore();
+    /* gold particles */
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.life++;
+      if(p.y<-10||p.life>500){p.x=Math.random()*cv.width;p.y=cv.height+10;p.life=0;}
+      const fade=Math.min(p.life/50,1)*Math.max(0,1-p.life/500);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(184,146,58,'+(p.a*fade)+')';ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* floating poem particles on intro page */
+(function(){
+  const poems=['君生我未生','白玉非为宝','春水满四泽','一别行千里','入泥三分深','此心安处'];
+  function spawnFloat(){
+    const el=document.createElement('div');
+    el.className='float-poem';
+    el.textContent=poems[Math.floor(Math.random()*poems.length)];
+    el.style.left=(5+Math.random()*85)+'%';
+    el.style.bottom='-30px';
+    el.style.animationDuration=(12+Math.random()*10)+'s';
+    el.style.fontSize=(.7+Math.random()*.4)+'rem';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),22000);
+  }
+  spawnFloat();
+  setInterval(spawnFloat,4000);
+})();
+
+/* real visitor counter */
+(function(){
+  const el=document.getElementById('hcNum');
+  if(!el)return;
+  async function loadCounter(){
+    let count=0;
+    try{
+      /* try Netlify counter API */
+      const res=await fetch('/.netlify/functions/counter',{method:'POST'});
+      if(res.ok){const d=await res.json();count=d.count||0;}
+      else throw new Error();
+    }catch(e){
+      /* fallback: localStorage per-device counter */
+      const key='changsha_kiln_visits';
+      count=parseInt(localStorage.getItem(key)||'0')+1;
+      localStorage.setItem(key,count.toString());
+    }
+    /* animate */
+    let cur=0;const target=count;
+    const step=Math.max(1,Math.ceil(target/50));
+    function anim(){cur=Math.min(cur+step,target);el.textContent=cur.toLocaleString();if(cur<target)requestAnimationFrame(anim);}
+    anim();
+  }
+  loadCounter();
+})();
+
+/* init audio on first click */
+document.addEventListener('click',()=>{try{ac().resume();startMusic();}catch(e){}},{once:true});
+
+/* ═══════ 360 VIEWER ═══════ */
+let v360Angle=0, v360Scale=1, v360Dragging=false, v360LastX=0, v360RAF=null;
+
+function openV360(){
+  document.getElementById('v360Ov').classList.add('show');
+  v360Angle=0;v360Scale=1;
+  document.getElementById('v360Zoom').textContent='100%';
+  drawV360();
+  setupV360();
+}
+function closeV360(){document.getElementById('v360Ov').classList.remove('show');}
+
+function v360Zoom(dir){
+  v360Scale=Math.max(0.6,Math.min(2.5,v360Scale+dir*0.2));
+  document.getElementById('v360Zoom').textContent=Math.round(v360Scale*100)+'%';
+  drawV360();
+}
+
+function setupV360(){
+  const cv=document.getElementById('v360Canvas');
+  function getX(e){return(e.touches?e.touches[0]:e).clientX;}
+  cv.onmousedown=cv.ontouchstart=function(e){e.preventDefault();v360Dragging=true;v360LastX=getX(e);};
+  cv.onmousemove=cv.ontouchmove=function(e){
+    if(!v360Dragging)return;e.preventDefault();
+    const x=getX(e);const dx=x-v360LastX;v360Angle+=dx*0.8;v360LastX=x;drawV360();
+  };
+  cv.onmouseup=cv.ontouchend=cv.onmouseleave=function(){v360Dragging=false;};
+  cv.onwheel=function(e){e.preventDefault();v360Zoom(e.deltaY<0?1:-1);};
+}
+
+function drawV360(){
+  const cv=document.getElementById('v360Canvas'),ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#080502';ctx.fillRect(0,0,W,H);
+
+  const sc2=v360Scale;
+  const cx=W/2, cy=H/2+10;
+  const rad=(v360Angle%360)*Math.PI/180;
+  const cosA=Math.cos(rad), sinA=Math.sin(rad);
+
+  /* shadow on ground */
+  ctx.save();
+  ctx.beginPath();ctx.ellipse(cx,cy+120*sc2,70*sc2,12*sc2,0,0,Math.PI*2);
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fill();
+  ctx.restore();
+
+  /* vessel body - 3D simulation via shifted highlights */
+  const baseH=180*sc2, baseW=80*sc2;
+  const neckH=50*sc2, neckW=45*sc2;
+  const footH=12*sc2, footW=50*sc2;
+  const bodyTop=cy-baseH/2-neckH/2;
+  const bodyBot=cy+baseH/2;
+
+  /* vessel outline */
+  ctx.beginPath();
+  /* left side */
+  ctx.moveTo(cx-neckW,bodyTop);
+  ctx.bezierCurveTo(cx-neckW,bodyTop+neckH*.8, cx-baseW*1.1,bodyTop+neckH+baseH*.2, cx-baseW,bodyTop+neckH+baseH*.45);
+  ctx.bezierCurveTo(cx-baseW*.9,bodyBot-baseH*.15, cx-footW*1.1,bodyBot, cx-footW,bodyBot+footH);
+  /* bottom */
+  ctx.lineTo(cx+footW,bodyBot+footH);
+  /* right side */
+  ctx.bezierCurveTo(cx+footW*1.1,bodyBot, cx+baseW*.9,bodyBot-baseH*.15, cx+baseW,bodyTop+neckH+baseH*.45);
+  ctx.bezierCurveTo(cx+baseW*1.1,bodyTop+neckH+baseH*.2, cx+neckW,bodyTop+neckH*.8, cx+neckW,bodyTop);
+  ctx.closePath();
+
+  /* 3D glaze with rotation-based highlight shift */
+  const hlX=cx+sinA*baseW*.6;
+  const gr=ctx.createRadialGradient(hlX,cy,5*sc2,cx,cy,baseW*1.3);
+  gr.addColorStop(0,hA(S.gc,.95));
+  gr.addColorStop(.3,hA(S.gc,.78));
+  gr.addColorStop(.6,hA(S.gd,.88));
+  gr.addColorStop(1,hA(S.gc,.45));
+  ctx.fillStyle=gr;ctx.fill();
+  ctx.strokeStyle=hA(S.gc,.5);ctx.lineWidth=1.2;ctx.stroke();
+
+  /* specular highlight moves with rotation */
+  ctx.save();ctx.clip();
+  const specX=cx+sinA*baseW*.5;
+  const specG=ctx.createRadialGradient(specX,cy-baseH*.2,2,specX,cy-baseH*.2,35*sc2);
+  specG.addColorStop(0,'rgba(255,252,240,.18)');specG.addColorStop(1,'transparent');
+  ctx.fillStyle=specG;ctx.fillRect(0,0,W,H);
+
+  /* texture grain visible when zoomed */
+  if(v360Scale>1.2){
+    ctx.globalAlpha=(v360Scale-1.2)*0.3;
+    for(let i=0;i<Math.round(v360Scale*80);i++){
+      const tx=cx-baseW+Math.random()*baseW*2;
+      const ty=bodyTop+Math.random()*(bodyBot-bodyTop+neckH);
+      ctx.beginPath();ctx.arc(tx,ty,.4+Math.random()*.6,0,Math.PI*2);
+      ctx.fillStyle='rgba(160,120,70,.3)';ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  /* poem text wrapping around vessel - position shifts with rotation */
+  const textAngle=(v360Angle%360);
+  const poemChars=(S.poem?S.poem.t:'诗瓷共生').split('');
+  const wordChars=(S.word||'心声').split('');
+  ctx.font=(12*sc2)+"px 'Ma Shan Zheng',cursive";ctx.textAlign='center';
+
+  /* user text column - visible when facing front */
+  const userVis=Math.max(0,cosA);
+  if(userVis>0.1){
+    ctx.fillStyle='rgba(80,30,5,'+(userVis*.7)+')';
+    wordChars.slice(0,6).forEach((ch,i)=>{
+      const tx=cx+sinA*baseW*.15-sinA*10;
+      ctx.fillText(ch,tx,bodyTop+neckH+20*sc2+i*16*sc2);
+    });
+  }
+
+  /* poem text column - visible from other side */
+  const poemVis=Math.max(0,-cosA);
+  if(poemVis>0.1){
+    ctx.fillStyle='rgba(80,30,5,'+(poemVis*.55)+')';
+    poemChars.slice(0,7).forEach((ch,i)=>{
+      const tx=cx-sinA*baseW*.2+sinA*10;
+      ctx.fillText(ch,tx,bodyTop+neckH+18*sc2+i*15*sc2);
+    });
+  }
+
+  /* side pattern elements visible from sides */
+  const sideVis=Math.abs(sinA);
+  if(sideVis>0.3&&S.pattern!=='none'){
+    ctx.globalAlpha=sideVis*.45;
+    ctx.strokeStyle='rgba(80,30,5,.5)';ctx.lineWidth=1;
+    if(S.pattern==='cloud'){
+      for(let ci=0;ci<3;ci++){
+        const py=bodyTop+neckH+30*sc2+ci*40*sc2;
+        ctx.beginPath();ctx.arc(cx,py,8*sc2,Math.PI,0);ctx.stroke();
+      }
+    } else if(S.pattern==='fish'){
+      const fy=cy;
+      ctx.beginPath();ctx.ellipse(cx,fy,20*sc2,8*sc2,0,0,Math.PI*2);ctx.stroke();
+    } else if(S.pattern==='lotus'){
+      for(let p=0;p<6;p++){
+        const a2=p/6*Math.PI*2;
+        ctx.beginPath();ctx.ellipse(cx+Math.cos(a2)*12*sc2,cy+Math.sin(a2)*12*sc2,6*sc2,3*sc2,a2,0,Math.PI*2);ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
+
+  /* lip ellipse */
+  ctx.beginPath();ctx.ellipse(cx,bodyTop,neckW,neckW*.22,0,0,Math.PI*2);
+  ctx.strokeStyle=hA(S.gc,.6);ctx.lineWidth=1.2;ctx.stroke();
+  /* foot */
+  ctx.beginPath();ctx.ellipse(cx,bodyBot+footH,footW,footW*.15,0,0,Math.PI*2);
+  ctx.strokeStyle=hA(S.gd,.45);ctx.lineWidth=1;ctx.stroke();
+
+  /* spout for ewer - visible from certain angles */
+  if(S.shape==='ewer'){
+    const spoutVis=Math.max(0,Math.cos(rad-0.5));
+    if(spoutVis>0.2){
+      ctx.save();ctx.globalAlpha=spoutVis;
+      ctx.beginPath();
+      const sx=cx+neckW+5*sc2,sy=bodyTop+neckH*.5;
+      ctx.moveTo(cx+neckW,sy);
+      ctx.bezierCurveTo(sx+15*sc2,sy-15*sc2,sx+20*sc2,sy-25*sc2,sx+12*sc2,sy-35*sc2);
+      ctx.strokeStyle=hA(S.gc,.65);ctx.lineWidth=5*sc2;ctx.stroke();
+      ctx.restore();
+    }
+    /* handle visible from back */
+    const handleVis=Math.max(0,Math.cos(rad+Math.PI-0.5));
+    if(handleVis>0.2){
+      ctx.save();ctx.globalAlpha=handleVis;
+      ctx.beginPath();
+      ctx.moveTo(cx-neckW,bodyTop+neckH*.3);
+      ctx.bezierCurveTo(cx-neckW-22*sc2,bodyTop+neckH*.5,cx-neckW-22*sc2,bodyTop+neckH+baseH*.3,cx-neckW,bodyTop+neckH+baseH*.4);
+      ctx.strokeStyle=hA(S.gc,.55);ctx.lineWidth=4*sc2;ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* detail text based on zoom and angle */
+  const det=document.getElementById('v360Detail');
+  if(v360Scale>=2) det.textContent='细看釉面肌理——每一处斑驳都是时间的指纹';
+  else if(v360Scale>=1.5) det.textContent='釉色在光线中变幻，如同千年前窑火的余温';
+  else if(Math.abs(textAngle%360-180)<30) det.textContent='转到背面——诗文在另一侧静静等待';
+  else if(Math.abs(textAngle%360)<30||Math.abs(textAngle%360-360)<30) det.textContent='正面——你的心声与古诗相遇于此';
+  else det.textContent='缓缓转动，欣赏你的诗瓷';
+}
+
+/* ═══════ KINTSUGI 金缮 ═══════ */
+const KIN_MSGS=[
+  '每一条金线，都是一次温柔的和解。',
+  '碎过的地方，长出了光。',
+  '裂痕不是伤疤，是故事的脉络。',
+  '不完美的地方，反而最珍贵。',
+  '修复不是遗忘，是带着伤痕继续发光。',
+  '金色的线条，连接着过去和未来。',
+  '每一次拼合，都是一次重新选择。',
+  '碎片之间的缝隙，是光照进来的地方。',
+];
+let kinDrawing=false, kinLineCount=0, kinFragments=[];
+
+function openKintsugi(){
+  document.getElementById('kinOv').classList.add('show');
+  initKintsugiCanvas();
+}
+function closeKintsugi(){
+  document.getElementById('kinOv').classList.remove('show');
+}
+
+function initKintsugiCanvas(){
+  const cv=document.getElementById('kinCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  kinLineCount=0;
+  /* draw vessel then "break" it */
+  ctx.fillStyle='#0e0804';ctx.fillRect(0,0,W,H);
+  /* draw a simplified vessel silhouette */
+  const cx=W/2,cy=H/2-20;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(cx-60,cy-100);
+  ctx.bezierCurveTo(cx-50,cy-60,cx-80,cy-10,cx-80,cy+20);
+  ctx.bezierCurveTo(cx-80,cy+50,cx-50,cy+70,cx,cy+70);
+  ctx.bezierCurveTo(cx+50,cy+70,cx+80,cy+50,cx+80,cy+20);
+  ctx.bezierCurveTo(cx+80,cy-10,cx+50,cy-60,cx+60,cy-100);
+  ctx.closePath();
+  ctx.fillStyle=S.gc||'#7aaa8e';ctx.globalAlpha=0.7;ctx.fill();
+  ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(212,184,150,.4)';ctx.lineWidth=1;ctx.stroke();
+  ctx.restore();
+  /* draw crack lines */
+  const cracks=[
+    [[cx-30,cy-90],[cx-40,cy-30],[cx-20,cy+10],[cx-35,cy+60]],
+    [[cx+25,cy-85],[cx+10,cy-20],[cx+30,cy+30],[cx+20,cy+65]],
+    [[cx-70,cy],[cx-20,cy+5],[cx+25,cy-5],[cx+75,cy+10]],
+    [[cx-50,cy-50],[cx,cy-40],[cx+45,cy-45]],
+    [[cx-60,cy+35],[cx-10,cy+40],[cx+40,cy+30]],
+  ];
+  ctx.strokeStyle='rgba(10,7,4,.9)';ctx.lineWidth=2.5;ctx.lineCap='round';
+  cracks.forEach(pts=>{
+    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+    ctx.stroke();
+  });
+  /* darker crack shadow */
+  ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1;
+  cracks.forEach(pts=>{
+    ctx.beginPath();ctx.moveTo(pts[0][0]+1,pts[0][1]+1);
+    for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0]+1,pts[i][1]+1);
+    ctx.stroke();
+  });
+  /* label text on vessel */
+  if(S.word){
+    ctx.font="14px 'Ma Shan Zheng',cursive";ctx.fillStyle='rgba(40,20,5,.5)';ctx.textAlign='center';
+    S.word.split('').slice(0,5).forEach((ch,i)=>{
+      ctx.fillText(ch,cx-15,cy-50+i*22);
+    });
+  }
+  /* setup drawing */
+  setupKinDraw(cv);
+}
+
+function setupKinDraw(cv){
+  const ctx=cv.getContext('2d');
+  let drawing=false,lastX=0,lastY=0;
+  function getPos(e){
+    const r=cv.getBoundingClientRect();
+    const t=e.touches?e.touches[0]:e;
+    return[t.clientX-r.left,t.clientY-r.top];
+  }
+  function startDraw(e){
+    e.preventDefault();drawing=true;
+    const[x,y]=getPos(e);lastX=x;lastY=y;
+  }
+  function doDraw(e){
+    if(!drawing)return;e.preventDefault();
+    const[x,y]=getPos(e);
+    /* gold line with glow */
+    ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);
+    ctx.strokeStyle='rgba(201,162,39,.85)';ctx.lineWidth=3;ctx.lineCap='round';ctx.stroke();
+    /* glow */
+    ctx.strokeStyle='rgba(240,200,80,.2)';ctx.lineWidth=8;ctx.stroke();
+    lastX=x;lastY=y;
+  }
+  function endDraw(e){
+    if(!drawing)return;drawing=false;
+    kinLineCount++;
+    /* show healing message */
+    const msg=KIN_MSGS[kinLineCount%KIN_MSGS.length];
+    document.getElementById('kinMsg').textContent=msg;
+    document.getElementById('kinMsg').style.animation='none';
+    document.getElementById('kinMsg').offsetHeight;
+    document.getElementById('kinMsg').style.animation='fadeIn .5s both';
+  }
+  cv.onmousedown=startDraw;cv.onmousemove=doDraw;cv.onmouseup=endDraw;cv.onmouseleave=endDraw;
+  cv.ontouchstart=startDraw;cv.ontouchmove=doDraw;cv.ontouchend=endDraw;
+}
+
+function resetKintsugi(){initKintsugiCanvas();}
+
+function finishKintsugi(){
+  const cv=document.getElementById('kinCanvas');
+  const ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;
+  /* animate: flash white, then redraw vessel whole and beautiful */
+  ctx.save();
+  ctx.fillStyle='rgba(255,240,200,0.3)';ctx.fillRect(0,0,W,H);
+  ctx.restore();
+  setTimeout(()=>{
+    /* clear and redraw healed vessel */
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0e0804';ctx.fillRect(0,0,W,H);
+    /* warm glow background */
+    const g=ctx.createRadialGradient(W/2,H/2-20,10,W/2,H/2-20,180);
+    g.addColorStop(0,'rgba(201,162,39,.1)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    /* vessel - whole, no cracks, with subtle gold shimmer */
+    const cx=W/2,cy=H/2-20;
+    ctx.beginPath();
+    ctx.moveTo(cx-60,cy-100);
+    ctx.bezierCurveTo(cx-50,cy-60,cx-80,cy-10,cx-80,cy+20);
+    ctx.bezierCurveTo(cx-80,cy+50,cx-50,cy+70,cx,cy+70);
+    ctx.bezierCurveTo(cx+50,cy+70,cx+80,cy+50,cx+80,cy+20);
+    ctx.bezierCurveTo(cx+80,cy-10,cx+50,cy-60,cx+60,cy-100);
+    ctx.closePath();
+    /* beautiful glaze */
+    const vg=ctx.createLinearGradient(cx-80,0,cx+80,0);
+    vg.addColorStop(0,hA(S.gc,.55));vg.addColorStop(.3,hA(S.gc,.8));
+    vg.addColorStop(.5,hA(S.gd,.9));vg.addColorStop(.7,hA(S.gc,.8));
+    vg.addColorStop(1,hA(S.gc,.5));
+    ctx.fillStyle=vg;ctx.fill();
+    ctx.strokeStyle=hA(S.gc,.6);ctx.lineWidth=1.2;ctx.stroke();
+    /* gold shimmer lines where cracks were - now healed */
+    ctx.globalAlpha=0.35;
+    ctx.strokeStyle='rgba(201,162,39,.6)';ctx.lineWidth=1.5;ctx.lineCap='round';
+    [[cx-30,cy-90,cx-35,cy+60],[cx+25,cy-85,cx+20,cy+65],[cx-70,cy,cx+75,cy+10]].forEach(([x1,y1,x2,y2])=>{
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    });
+    ctx.globalAlpha=1;
+    /* sheen */
+    ctx.beginPath();ctx.moveTo(cx-40,cy-90);
+    ctx.bezierCurveTo(cx-35,cy-50,cx-50,cy-10,cx-45,cy+10);
+    ctx.strokeStyle='rgba(255,248,235,.12)';ctx.lineWidth=4;ctx.stroke();
+    /* poem on vessel */
+    if(S.word){
+      ctx.font="14px 'Ma Shan Zheng',cursive";ctx.fillStyle='rgba(60,25,5,.55)';ctx.textAlign='center';
+      S.word.split('').slice(0,5).forEach((ch,i)=>{
+        ctx.fillText(ch,cx-15,cy-50+i*22);
+      });
+    }
+    /* healing message */
+    ctx.font="14px 'Noto Serif SC',serif";ctx.fillStyle='rgba(201,162,39,.7)';
+    ctx.textAlign='center';ctx.fillText('碎过的地方，长出了光',W/2,H-50);
+    ctx.font="11px sans-serif";ctx.fillStyle='rgba(212,184,150,.4)';
+    ctx.fillText('金缮 · '+new Date().toLocaleDateString('zh-CN'),W/2,H-28);
+    /* update message */
+    document.getElementById('kinMsg').innerHTML='<span style="font-size:1.1rem">✨ 修复完成 · 你的瓷器重获新生</span>';
+    /* change buttons: hide reset, show save */
+    document.querySelector('.kin-btns').innerHTML='<button class="kin-done" onclick="saveKintsugiArt()">&#128247; 保存金缮藏品</button><button class="kin-done" onclick="saveAsPNG()">&#128247; 保存原版藏品</button><button class="kin-reset" onclick="closeKintsugi()">返回</button>';
+  },600);
+}
+
+function saveKintsugiArt(){
+  /* save the kintsugi canvas as high-res image */
+  const cv=document.getElementById('kinCanvas');
+  const link=document.createElement('a');
+  link.download='金缮诗瓷_'+Date.now()+'.png';
+  link.href=cv.toDataURL('image/png');
+  link.click();
+}
+
+</script>
+<!-- 360 VIEWER -->
+<div class="viewer-overlay" id="v360Ov">
+  <div class="v360-title">360° 赏瓷</div>
+  <div class="v360-hint">拖拽旋转 · 滚轮缩放 · 感受千年瓷韵</div>
+  <canvas id="v360Canvas" width="500" height="520"></canvas>
+  <div class="v360-detail" id="v360Detail">缓缓转动，欣赏你的诗瓷</div>
+  <div class="v360-controls">
+    <button class="v360-btn" onclick="v360Zoom(-1)">−</button>
+    <div class="v360-label" id="v360Zoom">100%</div>
+    <button class="v360-btn" onclick="v360Zoom(1)">+</button>
+  </div>
+  <button class="v360-close" onclick="closeV360()">关闭赏瓷</button>
+</div>
+
+<!-- KINTSUGI OVERLAY -->
+<div class="kintsugi-overlay" id="kinOv">
+  <div class="kin-title">&#10024; 金缮 · 碎瓷拼合</div>
+  <div class="kin-sub">有时，文物跨越千年与你重逢时，已满身伤痕。<br>你可以温柔地捧起它，用金色的线条修复每一道裂痕。<br>疗愈它的同时，也疗愈你自己。<br><b style="color:var(--gold);opacity:.8">用手指轻轻描画金线……</b></div>
+  <canvas id="kinCanvas" width="400" height="450"></canvas>
+  <div class="kin-msg" id="kinMsg">开始描画你的金线……</div>
+  <div class="kin-btns">
+    <button class="kin-done" onclick="finishKintsugi()">&#10024; 完成金缮 · 保存</button>
+    <button class="kin-reset" onclick="resetKintsugi()">重新来过</button>
+    <button class="kin-reset" onclick="closeKintsugi()">返回</button>
+  </div>
+</div>
+</body>
+</html>
